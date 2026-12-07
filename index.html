@@ -22,43 +22,49 @@ body{
 }
 #app{width:100%;max-width:600px}
 .top{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px;min-height:26px;gap:8px}
-.hud{display:flex;gap:5px;flex-wrap:wrap}
-.hud i{width:14px;height:4px;border-radius:2px;background:#22302a;display:block;transition:.3s}
+.hud{display:flex;gap:4px;flex-wrap:wrap}
+.hud i{width:12px;height:4px;border-radius:2px;background:#22302a;display:block;transition:.3s}
 .hud i.on{background:var(--amber)}
 .hud i.cur{background:var(--green);box-shadow:0 0 8px var(--green)}
 .tools{display:flex;gap:6px;flex-shrink:0}
 .tool{background:none;border:1px solid var(--line);color:var(--dim);border-radius:8px;font-size:12px;padding:3px 8px;cursor:pointer;font-family:inherit}
 .tool:active{background:#22302a}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 16px 16px;box-shadow:0 12px 34px rgba(0,0,0,.35)}
-.kicker{font-size:12px;color:var(--dim);letter-spacing:.08em}
+.kicker{font-size:12px;color:var(--dim);letter-spacing:.08em;display:flex;justify-content:space-between;align-items:center}
+.goalTag{font-size:11px;color:var(--amber2);background:rgba(232,176,75,.1);border-radius:6px;padding:1px 7px}
 h2{margin:4px 0 8px;font-size:19px;color:var(--amber2);line-height:1.35}
-.story{color:var(--dim);margin:0 0 14px;font-size:14px}
+.story{color:var(--dim);margin:0 0 12px;font-size:13.5px}
 .stage{min-height:180px}
 .msg{margin-top:12px;font-size:14px}
-.msg.ok b{color:var(--ok,#8fd08f);font-size:15px}
+.msg.ok b{color:#8fd08f;font-size:15px}
 .msg.bad b{color:#ff8f7a;font-size:14px}
-.real{display:block;margin-top:10px;padding:10px 12px;background:rgba(232,176,75,.07);border-left:2px solid var(--amber);border-radius:0 8px 8px 0;color:#c9b895;font-size:13px;line-height:1.75}
+.real{display:block;margin-top:10px;padding:10px 12px;background:rgba(232,176,75,.07);border-left:2px solid var(--amber);border-radius:0 8px 8px 0;color:#c9b895;font-size:12.5px;line-height:1.75}
 .btns{margin-top:14px;display:flex;gap:9px;justify-content:flex-end;flex-wrap:wrap}
 .btn{background:#22302a;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:10px 16px;font-size:14px;cursor:pointer;font-family:inherit}
 .btn:active{transform:translateY(1px)}
 .btn.primary{background:linear-gradient(180deg,#f2c366,#d99a2e);color:#241806;border:none;font-weight:700}
 .small{font-size:12.5px;color:var(--dim);margin-top:10px;text-align:center;line-height:1.6}
+.bar{height:6px;background:#22302a;border-radius:3px;overflow:hidden;margin:8px auto 0;max-width:280px}
+.bar i{display:block;height:100%;background:var(--amber);transition:width .2s}
 .grid{display:grid;gap:4px;max-width:330px;margin:0 auto}
+.g6{grid-template-columns:repeat(6,1fr)}
 .g5{grid-template-columns:repeat(5,1fr)}
-.cell{aspect-ratio:1;background:var(--card2);border:1px solid #22302a;border-radius:7px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.cell{aspect-ratio:1;background:var(--card2);border:1px solid #22302a;border-radius:7px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:0}
 .cell.wall{background:#0a100c;border-color:#0a100c}
 .cell.land{background:#18251d}
-.cell svg{width:74%;height:74%}
-.goal{position:absolute;width:40%;height:40%;border:2px dashed #4b6b57;border-radius:50%}
+.cell svg{width:78%;height:78%}
+.goal{position:absolute;width:44%;height:44%;border:2px dashed #4b6b57;border-radius:50%}
+.bearBob{animation:bob 1.5s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6%)}}
 .pad{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:14px}
 .pad .row{display:flex;gap:6px}
 .pad button{width:56px;height:46px;font-size:18px;background:#22302a;color:var(--txt);border:1px solid var(--line);border-radius:9px;cursor:pointer;font-family:inherit}
 .pad button:active{background:#2d4036}
-.row8{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.mat{background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:9px 3px;color:var(--txt);cursor:pointer;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:2px}
+.row12{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.mat{background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:7px 2px;color:var(--txt);cursor:pointer;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:1px}
 .mat.sel{background:#33422f;border-color:var(--amber);box-shadow:0 0 0 1px var(--amber) inset}
-.mat .ic{font-size:19px}
-.mat .nm{font-size:10.5px;color:var(--dim);text-align:center}
+.mat .ic{font-size:16px}
+.mat .nm{font-size:9px;color:var(--dim);text-align:center;line-height:1.1}
 .mat.sel .nm{color:var(--amber2)}
 .sliderWrap{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:14px 12px}
 input[type=range]{width:100%;accent-color:var(--amber);height:28px}
@@ -66,41 +72,49 @@ input[type=range]{width:100%;accent-color:var(--amber);height:28px}
 .readout b{color:var(--amber2)}
 .hint{font-size:13px;color:var(--dim);text-align:center;margin-top:6px;min-height:20px}
 .hint.ok{color:#8fd08f}
-.waveBox{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:18px 10px;text-align:center}
-.arrow{height:64px;display:flex;align-items:center;justify-content:center;font-size:38px}
+.waveBox{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:16px 10px;text-align:center;position:relative}
+.waveArrow{height:62px;display:flex;align-items:center;justify-content:center;font-size:40px}
+.combo{position:absolute;top:6px;right:10px;font-size:11px;color:var(--amber2)}
 .sub{font-size:12.5px;color:var(--dim);margin-top:4px}
-.layers{display:flex;flex-direction:column;gap:8px}
-.layer{display:grid;grid-template-columns:32px 1fr auto;grid-template-areas:"ic nm pips" "ic d pips";align-items:center;gap:0 10px;text-align:left;background:var(--card2);border:1px solid var(--line);border-radius:11px;padding:9px 11px;color:var(--txt);cursor:pointer;font-family:inherit}
+.layers{display:flex;flex-direction:column;gap:7px}
+.layer{display:grid;grid-template-columns:32px 1fr auto;grid-template-areas:"ic nm pips" "ic d pips";align-items:center;gap:0 10px;text-align:left;background:var(--card2);border:1px solid var(--line);border-radius:11px;padding:8px 11px;color:var(--txt);cursor:pointer;font-family:inherit}
 .layer .ic{grid-area:ic}
 .layer .ic svg{width:26px;height:26px}
-.layer .nm{grid-area:nm;font-size:14px;font-weight:600}
-.layer .d{grid-area:d;font-size:11.5px;color:var(--dim)}
-.layer .pips{grid-area:pips;font-size:12px;letter-spacing:2px;color:var(--amber)}
+.layer .nm{grid-area:nm;font-size:13.5px;font-weight:600}
+.layer .d{grid-area:d;font-size:11px;color:var(--dim)}
+.layer .pips{grid-area:pips;font-size:11px;letter-spacing:2px;color:var(--amber)}
 .layer.open{border-color:#3d5a46;background:#1b2a22}
 .bowls{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.bowl{position:relative;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 10px 10px;text-align:left;color:var(--txt);cursor:pointer;font-family:inherit}
-.bowl .rank{position:absolute;top:7px;right:8px;width:21px;height:21px;border-radius:50%;background:#22302a;color:var(--dim);font-size:11.5px;display:flex;align-items:center;justify-content:center}
+.bowl{position:relative;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:11px 9px 9px;text-align:left;color:var(--txt);cursor:pointer;font-family:inherit}
+.bowl .rank{position:absolute;top:6px;right:7px;width:20px;height:20px;border-radius:50%;background:#22302a;color:var(--dim);font-size:11px;display:flex;align-items:center;justify-content:center}
 .bowl.picked{border-color:var(--amber);background:#2a2618}
 .bowl.picked .rank{background:var(--amber);color:#241806;font-weight:700}
-.bowl .nm{display:block;font-size:13.5px;font-weight:600;margin:2px 0}
-.bowl .sub{display:block;font-size:11px;color:var(--dim);line-height:1.5}
-.bowl .pic{display:block;height:34px}
+.bowl .nm{display:block;font-size:13px;font-weight:600;margin:1px 0}
+.bowl .sub{display:block;font-size:10.5px;color:var(--dim);line-height:1.45}
+.bowl .pic{display:block;height:32px}
+.dial{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:320px;margin:0 auto}
+.dialBox{background:var(--card2);border:1px solid var(--line);border-radius:11px;padding:8px 4px;text-align:center}
+.dialBox .num{font-size:30px;font-weight:800;color:var(--amber2);line-height:1.15}
+.dialBox .btns2{display:flex;gap:3px;justify-content:center;margin-top:2px}
+.dialBox button{width:30px;height:26px;border-radius:6px;border:1px solid var(--line);background:#22302a;color:var(--txt);font-size:14px;cursor:pointer;font-family:inherit;line-height:1}
+.clues{font-size:12.5px;color:#c9b895;line-height:1.85;margin:10px auto 0;max-width:330px}
+.clues b{color:var(--amber2)}
 .center{text-align:center}
 .medal svg{width:78px;height:78px;animation:pop .6s ease-out}
 @keyframes pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
-.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:14px}
-.gcard{background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:7px 3px;text-align:center;font-size:10px;color:var(--dim);line-height:1.35}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:14px}
+.gcard{background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:6px 2px;text-align:center;font-size:9.5px;color:var(--dim);line-height:1.3}
 .gcard.on{border-color:var(--amber);color:var(--amber2);background:#2a2618}
-.gcard svg{width:26px;height:26px;display:block;margin:0 auto 3px;opacity:.35}
+.gcard svg{width:24px;height:24px;display:block;margin:0 auto 2px;opacity:.3}
 .gcard.on svg{opacity:1}
 .foot{margin-top:14px;text-align:center;font-size:11px;color:#5d6f64}
-.hero{text-align:center;padding:10px 4px 2px}
-.logo{width:104px;height:104px;display:block;margin:0 auto 6px;filter:drop-shadow(0 8px 18px rgba(0,0,0,.5))}
-.hero h1{font-size:23px;margin:4px 0 6px;color:var(--amber2)}
-.hero p{color:var(--dim);font-size:13.5px;margin:0 0 4px}
-.hero .quote{color:#c9b895;font-size:12.5px;margin:12px 0 0;line-height:1.8}
-.badgeRow{display:flex;gap:8px;justify-content:center;margin-top:16px;flex-wrap:wrap}
-.mini{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--dim)}
+.hero{text-align:center;padding:6px 4px 2px}
+.logo{width:118px;height:118px;display:block;margin:0 auto 2px;filter:drop-shadow(0 10px 22px rgba(0,0,0,.5));animation:bob 2.4s ease-in-out infinite}
+.hero h1{font-size:23px;margin:2px 0 6px;color:var(--amber2)}
+.hero p{color:var(--dim);font-size:13px;margin:0 0 4px}
+.hero .quote{color:#c9b895;font-size:12px;margin:12px 0 0;line-height:1.8}
+.badgeRow{display:flex;gap:8px;justify-content:center;margin-top:15px;flex-wrap:wrap}
+.mini{display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--dim)}
 .mini svg{width:18px;height:18px}
 </style>
 </head>
@@ -115,7 +129,7 @@ function T(zh, en){ return LANG === "en" ? en : zh; }
 
 /* ================= 存档 ================= */
 var Save = {
-  KEY: "bear-taster-v3",
+  KEY: "bear-taster-v4",
   d: { unlocked: 1, ranks: {}, mute: false, gallery: [], lang: LANG },
   load: function(){
     try{
@@ -143,139 +157,183 @@ var Save = {
   }
 };
 
-/* ================= 音频 ================= */
+/* ================= 音频（ADSR 多层合成） ================= */
 var Snd = {
-  ctx: null, bgmTimer: null, step: 0,
+  ctx: null, bgmTimer: null, step: 0, master: null,
   init: function(){
     if (!this.ctx){
       var AC = window.AudioContext || window.webkitAudioContext;
       if (AC) this.ctx = new AC();
+      if (this.ctx){
+        this.master = this.ctx.createGain();
+        this.master.gain.value = 0.85;
+        this.master.connect(this.ctx.destination);
+      }
     }
     if (this.ctx && this.ctx.state === "suspended") this.ctx.resume();
     return this.ctx;
   },
-  tone: function(freq, dur, type, vol, delay){
+  env: function(freq, dur, type, vol, delay, att, rel){
     if (Save.d.mute) return;
     var ctx = this.init();
     if (!ctx) return;
     var t0 = ctx.currentTime + (delay || 0);
-    var o = ctx.createOscillator(), g = ctx.createGain();
-    o.type = type || "square";
+    var o = ctx.createOscillator(), g = ctx.createGain(), f = ctx.createBiquadFilter();
+    o.type = type || "triangle";
     o.frequency.setValueAtTime(freq, t0);
-    g.gain.setValueAtTime(0, t0);
-    g.gain.linearRampToValueAtTime(vol == null ? 0.12 : vol, t0 + 0.012);
-    g.gain.exponentialRampToValueAtTime(0.0008, t0 + dur);
-    o.connect(g); g.connect(ctx.destination);
-    o.start(t0); o.stop(t0 + dur + 0.03);
+    f.type = "lowpass";
+    f.frequency.setValueAtTime(Math.min(freq * 4 + 800, 9000), t0);
+    f.frequency.exponentialRampToValueAtTime(Math.max(freq * 1.6, 220), t0 + dur);
+    var a = att == null ? 0.008 : att;
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime(vol == null ? 0.12 : vol, t0 + a);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(f); f.connect(g); g.connect(this.master);
+    o.start(t0); o.stop(t0 + dur + 0.04);
   },
-  noise: function(dur, vol){
+  chord: function(freqs, dur, vol, delay){
+    for (var i=0;i<freqs.length;i++) this.env(freqs[i], dur, "triangle", vol, (delay||0) + i * 0.012);
+  },
+  noise: function(dur, vol, freq){
     if (Save.d.mute) return;
     var ctx = this.init();
     if (!ctx) return;
     var len = Math.floor(ctx.sampleRate * dur);
     var buf = ctx.createBuffer(1, len, ctx.sampleRate);
     var data = buf.getChannelData(0);
-    for (var i=0;i<len;i++) data[i] = (Math.random()*2-1) * (1 - i/len);
+    for (var i=0;i<len;i++) data[i] = (Math.random()*2-1) * Math.pow(1 - i/len, 1.6);
     var s = ctx.createBufferSource(), g = ctx.createGain(), f = ctx.createBiquadFilter();
-    f.type = "bandpass"; f.frequency.value = 1400; f.Q.value = 2;
+    f.type = "bandpass"; f.frequency.value = freq || 1500; f.Q.value = 1.4;
     g.gain.value = vol == null ? 0.06 : vol;
-    s.buffer = buf; s.connect(f); f.connect(g); g.connect(ctx.destination);
+    s.buffer = buf; s.connect(f); f.connect(g); g.connect(this.master);
     s.start();
   },
   sfx: function(name){
-    if (name === "ok"){ this.tone(523,0.09,"square",0.1,0); this.tone(659,0.09,"square",0.1,0.07); this.tone(784,0.12,"square",0.1,0.14); }
-    else if (name === "bad"){ this.tone(311,0.13,"sawtooth",0.09,0); this.tone(233,0.18,"sawtooth",0.09,0.1); }
-    else if (name === "pass"){ this.tone(523,0.1,"triangle",0.12,0); this.tone(659,0.1,"triangle",0.12,0.09); this.tone(784,0.1,"triangle",0.12,0.18); this.tone(1047,0.22,"triangle",0.12,0.27); }
-    else if (name === "bee"){ this.noise(0.18,0.07); }
-    else if (name === "cert"){ this.tone(392,0.16,"triangle",0.12,0); this.tone(523,0.16,"triangle",0.12,0.14); this.tone(659,0.16,"triangle",0.12,0.28); this.tone(784,0.4,"triangle",0.12,0.42); }
-    else if (name === "tap"){ this.tone(660,0.05,"sine",0.06,0); }
+    if (name === "tap"){ this.env(720, 0.06, "sine", 0.05, 0, 0.002); }
+    else if (name === "ok"){
+      this.env(587, 0.09, "triangle", 0.09, 0);
+      this.env(880, 0.12, "triangle", 0.08, 0.06);
+    }
+    else if (name === "pick"){ this.env(1046, 0.05, "square", 0.03, 0); this.env(1568, 0.07, "sine", 0.04, 0.04); }
+    else if (name === "bad"){
+      this.env(220, 0.18, "sawtooth", 0.07, 0);
+      this.env(165, 0.22, "sawtooth", 0.06, 0.07);
+      this.noise(0.12, 0.03, 500);
+    }
+    else if (name === "pass"){
+      this.env(523, 0.12, "triangle", 0.1, 0);
+      this.env(659, 0.12, "triangle", 0.1, 0.1);
+      this.env(784, 0.12, "triangle", 0.1, 0.2);
+      this.chord([523, 659, 784, 1047], 0.5, 0.08, 0.3);
+    }
+    else if (name === "bee"){ this.noise(0.2, 0.05, 1900); this.env(180, 0.14, "sawtooth", 0.04, 0.02); }
+    else if (name === "cert"){
+      var seq = [392, 523, 659, 784, 1047];
+      for (var i=0;i<seq.length;i++) this.env(seq[i], 0.28, "triangle", 0.09, i * 0.13);
+      this.chord([523, 659, 784, 1047], 0.9, 0.07, 0.7);
+    }
+    else if (name === "step"){ this.env(180, 0.08, "sine", 0.05, 0); }
   },
-  BGM: [0,2,4,7,4,2,0,-1, 0,4,7,9,7,4,2,-1],
+  BGM: [
+    [0,4,7], [ -5,0,4 ], [ -3,2,5 ], [ -7,-2,2 ],
+    [0,4,7], [ -5,0,4 ], [ -3,2,5 ], [ -7,-2,2 ]
+  ],
   startBGM: function(){
     var self = this;
     if (this.bgmTimer) return;
     this.step = 0;
     this.bgmTimer = setInterval(function(){
       if (Save.d.mute) return;
-      var n = self.BGM[self.step % self.BGM.length];
+      var ch = self.BGM[self.step % self.BGM.length];
       self.step++;
-      if (n < 0) return;
-      var scale = [0,2,4,7,9,12,14,16];
       var base = 196;
-      self.tone(base * Math.pow(2, scale[n] / 12), 0.42, "triangle", 0.035, 0);
-      if (self.step % 8 === 1) self.tone(base * 0.5, 0.7, "sine", 0.03, 0);
-    }, 560);
+      for (var i=0;i<ch.length;i++){
+        self.env(base * Math.pow(2, ch[i] / 12), 0.85, "triangle", 0.022, i * 0.02, 0.05);
+      }
+      if (self.step % 2 === 1) self.noise(0.05, 0.012, 3200);
+    }, 720);
   },
   stopBGM: function(){ if (this.bgmTimer){ clearInterval(this.bgmTimer); this.bgmTimer = null; } }
 };
 
-/* ================= 图形 ================= */
+/* ================= 图形（Q 版） ================= */
 var Art = {
   w: function(inner, size){
     return '<svg viewBox="0 0 100 100" width="' + (size||40) + '" height="' + (size||40) + '" xmlns="http://www.w3.org/2000/svg">' + inner + "</svg>";
   },
-  bear: function(size){
-    return this.w(
-      '<circle cx="27" cy="25" r="13" fill="#4e3423"/>' +
-      '<circle cx="73" cy="25" r="13" fill="#4e3423"/>' +
-      '<circle cx="27" cy="25" r="6.5" fill="#8a6247"/>' +
-      '<circle cx="73" cy="25" r="6.5" fill="#8a6247"/>' +
-      '<ellipse cx="50" cy="56" rx="33" ry="31" fill="#7a5236"/>' +
-      '<ellipse cx="50" cy="68" rx="15" ry="11" fill="#c8a878"/>' +
-      '<circle cx="38" cy="47" r="4.2" fill="#20150e"/>' +
-      '<circle cx="62" cy="47" r="4.2" fill="#20150e"/>' +
-      '<ellipse cx="50" cy="59" rx="6.6" ry="4.6" fill="#2b1c12"/>' +
-      '<path d="M44 69 Q50 74 56 69" stroke="#2b1c12" stroke-width="2.2" fill="none" stroke-linecap="round"/>', size);
+  bear: function(size, anim){
+    var cls = anim ? ' class="bearBob"' : "";
+    return '<svg' + cls + ' viewBox="0 0 100 100" width="' + size + '" height="' + size + '" xmlns="http://www.w3.org/2000/svg">' +
+      '<ellipse cx="50" cy="90" rx="24" ry="5" fill="#000" opacity=".22"/>' +
+      '<circle cx="24" cy="30" r="14" fill="#5b3d28"/>' +
+      '<circle cx="76" cy="30" r="14" fill="#5b3d28"/>' +
+      '<circle cx="24" cy="30" r="7.5" fill="#d9a07a"/>' +
+      '<circle cx="76" cy="30" r="7.5" fill="#d9a07a"/>' +
+      '<ellipse cx="50" cy="52" rx="35" ry="32" fill="#8a5d3b"/>' +
+      '<ellipse cx="50" cy="66" rx="19" ry="14" fill="#f0d6b4"/>' +
+      '<circle cx="34" cy="38" r="12" fill="#c98a6a" opacity=".35"/>' +
+      '<circle cx="66" cy="38" r="12" fill="#c98a6a" opacity=".35"/>' +
+      '<ellipse cx="38" cy="48" rx="6" ry="7.5" fill="#241610"/>' +
+      '<ellipse cx="62" cy="48" rx="6" ry="7.5" fill="#241610"/>' +
+      '<circle cx="40" cy="45" r="2.4" fill="#fff" opacity=".9"/>' +
+      '<circle cx="64" cy="45" r="2.4" fill="#fff" opacity=".9"/>' +
+      '<ellipse cx="50" cy="62" rx="7.5" ry="5.4" fill="#2b1c12"/>' +
+      '<path d="M43 72 Q50 78 57 72" stroke="#2b1c12" stroke-width="2.4" fill="none" stroke-linecap="round"/>' +
+    "</svg>";
   },
   hive: function(size){
     return this.w(
-      '<rect x="24" y="34" width="52" height="46" rx="3" fill="#b98a4e"/>' +
-      '<rect x="20" y="27" width="60" height="10" rx="2" fill="#8d6537"/>' +
-      '<line x1="24" y1="50" x2="76" y2="50" stroke="#8d6537" stroke-width="2.5"/>' +
-      '<line x1="24" y1="64" x2="76" y2="64" stroke="#8d6537" stroke-width="2.5"/>' +
-      '<circle cx="50" cy="57" r="4" fill="#f2c96a"/>', size);
+      '<rect x="26" y="36" width="48" height="44" rx="5" fill="#c99552"/>' +
+      '<rect x="22" y="29" width="56" height="11" rx="4" fill="#9c6f3d"/>' +
+      '<line x1="26" y1="52" x2="74" y2="52" stroke="#9c6f3d" stroke-width="2.6"/>' +
+      '<line x1="26" y1="66" x2="74" y2="66" stroke="#9c6f3d" stroke-width="2.6"/>' +
+      '<circle cx="50" cy="59" r="4.4" fill="#ffe08a"/>' +
+      '<circle cx="50" cy="44" r="2.4" fill="#ffe08a"/>', size);
   },
   rock: function(size){
-    return this.w('<path d="M20 72 L28 40 L46 28 L72 36 L82 64 L70 78 L30 80 Z" fill="#7c8489"/><path d="M30 62 L44 44 L60 50 L64 70 L42 74 Z" fill="#939ba0"/>', size);
+    return this.w('<path d="M22 74 L29 42 L47 30 L71 38 L80 66 L68 79 L31 80 Z" fill="#8b9297"/><path d="M32 64 L45 47 L59 53 L62 71 L43 75 Z" fill="#a6adb2"/><ellipse cx="40" cy="47" rx="7" ry="4" fill="#c3c9cd" opacity=".7"/>', size);
   },
   tree: function(size){
-    return this.w('<rect x="45" y="52" width="10" height="40" fill="#5a3f2a"/><ellipse cx="50" cy="34" rx="30" ry="24" fill="#37603f"/><ellipse cx="38" cy="42" rx="18" ry="14" fill="#41714a"/><ellipse cx="64" cy="26" rx="17" ry="13" fill="#2f5539"/>', size);
+    return this.w('<rect x="45" y="54" width="10" height="40" rx="3" fill="#5a3f2a"/><ellipse cx="50" cy="36" rx="31" ry="25" fill="#3a6b45"/><ellipse cx="37" cy="44" rx="18" ry="14" fill="#4a8152"/><ellipse cx="64" cy="27" rx="17" ry="13" fill="#2f5a3a"/>', size);
   },
   bee: function(size){
-    return this.w('<ellipse cx="50" cy="56" rx="20" ry="14" fill="#f0b43c"/><path d="M38 48 L38 64 M50 46 L50 66 M62 48 L62 64" stroke="#2b2b2b" stroke-width="3.4"/><circle cx="72" cy="54" r="8" fill="#2b2b2b"/><ellipse cx="36" cy="40" rx="13" ry="7" fill="#d9e6ff" opacity=".75" transform="rotate(-18 36 40)"/>', size);
+    return this.w('<ellipse cx="50" cy="56" rx="21" ry="14" fill="#ffc94a"/><path d="M37 49 L37 63 M50 47 L50 65 M63 49 L63 63" stroke="#3a2a12" stroke-width="3.6"/><circle cx="73" cy="54" r="8.4" fill="#3a2a12"/><ellipse cx="35" cy="39" rx="13" ry="7" fill="#e2eeff" opacity=".8" transform="rotate(-18 35 39)"/><ellipse cx="53" cy="37" rx="12" ry="6.5" fill="#e2eeff" opacity=".65" transform="rotate(-12 53 37)"/>', size);
   },
   bowl: function(size, color){
-    return this.w('<path d="M18 46 L82 46 Q80 74 50 74 Q20 74 18 46 Z" fill="#cfd6d9"/><ellipse cx="50" cy="46" rx="32" ry="8" fill="' + (color||"#e2a032") + '"/>', size);
+    return this.w('<path d="M18 46 L82 46 Q80 75 50 75 Q20 75 18 46 Z" fill="#d7dee2"/><ellipse cx="50" cy="46" rx="32" ry="8" fill="' + (color||"#e2a032") + '"/><ellipse cx="50" cy="44" rx="22" ry="4" fill="#fff" opacity=".28"/>', size);
   },
   bread: function(size){
-    return this.w('<path d="M18 62 Q18 38 50 38 Q82 38 82 62 Q82 74 50 74 Q18 74 18 62 Z" fill="#c98d4b"/><path d="M30 52 L44 44 M42 60 L58 46 M54 66 L70 50" stroke="#a06a30" stroke-width="3" stroke-linecap="round"/>', size);
+    return this.w('<path d="M18 62 Q18 38 50 38 Q82 38 82 62 Q82 75 50 75 Q18 75 18 62 Z" fill="#d19a58"/><path d="M30 53 L44 45 M42 61 L58 47 M54 67 L70 51" stroke="#ad7538" stroke-width="3" stroke-linecap="round"/>', size);
   },
   larva: function(size){
-    return this.w('<ellipse cx="50" cy="56" rx="26" ry="14" fill="#f0e0b8"/><circle cx="30" cy="56" r="7" fill="#e8d3a3"/><circle cx="28" cy="53" r="1.6" fill="#5a4a2a"/>', size);
+    return this.w('<ellipse cx="50" cy="56" rx="26" ry="15" fill="#f5e8c4"/><circle cx="30" cy="56" r="7.5" fill="#ecd9ae"/><circle cx="28" cy="53" r="1.8" fill="#5a4a2a"/><circle cx="45" cy="52" r="1.6" fill="#c8b58a"/><circle cx="58" cy="58" r="1.6" fill="#c8b58a"/>', size);
   },
   pupa: function(size){
-    return this.w('<ellipse cx="50" cy="54" rx="17" ry="24" fill="#e9c98e"/><path d="M40 40 Q50 34 60 40 M40 54 Q50 48 60 54 M40 68 Q50 62 60 68" stroke="#cfae70" stroke-width="2.6" fill="none"/>', size);
+    return this.w('<ellipse cx="50" cy="54" rx="18" ry="25" fill="#edcf96"/><path d="M40 39 Q50 33 60 39 M40 54 Q50 48 60 54 M40 69 Q50 63 60 69" stroke="#d4b276" stroke-width="2.6" fill="none"/>', size);
   },
   honey: function(size){
-    return this.w('<path d="M50 22 L76 37 L76 66 L50 81 L24 66 L24 37 Z" fill="#f0b43c"/><path d="M50 30 L69 41 L69 62 L50 73 L31 62 L31 41 Z" fill="#ffd27a"/>', size);
+    return this.w('<path d="M50 21 L77 37 L77 67 L50 83 L23 67 L23 37 Z" fill="#f2b845"/><path d="M50 30 L69 41 L69 63 L50 74 L31 63 L31 41 Z" fill="#ffd98a"/><path d="M40 46 L46 42" stroke="#fff" stroke-width="3" opacity=".5" stroke-linecap="round"/>', size);
+  },
+  wax: function(size){
+    return this.w('<rect x="26" y="30" width="48" height="44" rx="6" fill="#d8c79a"/><path d="M50 26 L74 40 L74 64 L50 78 L26 64 L26 40 Z" fill="none" stroke="#b8a374" stroke-width="3"/>', size);
   },
   medal: function(size){
-    return this.w('<circle cx="50" cy="50" r="30" fill="#e8b04b"/><circle cx="50" cy="50" r="22" fill="#ffd27a"/><path d="M50 34 L56 46 L69 47 L59 56 L62 69 L50 62 L38 69 L41 56 L31 47 L44 46 Z" fill="#b8862b"/><path d="M34 22 L44 40 M66 22 L56 40" stroke="#8d6537" stroke-width="6" stroke-linecap="round"/>', size);
-  },
-  lock: function(size){
-    return this.w('<rect x="28" y="46" width="44" height="34" rx="5" fill="#8d6537"/><path d="M38 46 L38 34 Q38 20 50 20 Q62 20 62 34 L62 46" stroke="#c2c9cf" stroke-width="7" fill="none"/><circle cx="50" cy="62" r="4" fill="#2b1c12"/>', size);
+    return this.w('<circle cx="50" cy="50" r="30" fill="#e8b04b"/><circle cx="50" cy="50" r="22" fill="#ffd27a"/><path d="M50 34 L56 46 L69 47 L59 56 L62 69 L50 62 L38 69 L41 56 L31 47 L44 46 Z" fill="#b8862b"/><path d="M34 22 L44 40 M66 22 L56 40" stroke="#9c6f3d" stroke-width="6" stroke-linecap="round"/>', size);
   },
   dog: function(size){
-    return this.w('<ellipse cx="50" cy="56" rx="26" ry="24" fill="#b08a5e"/><ellipse cx="26" cy="44" rx="9" ry="14" fill="#8d6537"/><ellipse cx="74" cy="44" rx="9" ry="14" fill="#8d6537"/><circle cx="41" cy="52" r="3.4" fill="#20150e"/><circle cx="59" cy="52" r="3.4" fill="#20150e"/><ellipse cx="50" cy="66" rx="7" ry="5" fill="#2b1c12"/>', size);
+    return this.w('<ellipse cx="50" cy="56" rx="27" ry="25" fill="#c09a6a"/><ellipse cx="25" cy="43" rx="9" ry="15" fill="#9c6f3d"/><ellipse cx="75" cy="43" rx="9" ry="15" fill="#9c6f3d"/><circle cx="41" cy="51" r="3.8" fill="#241610"/><circle cx="59" cy="51" r="3.8" fill="#241610"/><ellipse cx="50" cy="66" rx="7.5" ry="5.4" fill="#3a2418"/><path d="M50 70 Q50 78 44 79" stroke="#e88a8a" stroke-width="3" fill="none" stroke-linecap="round"/>', size);
   },
   sensor: function(size){
-    return this.w('<rect x="26" y="30" width="48" height="40" rx="6" fill="#3a4a52"/><rect x="34" y="40" width="32" height="10" rx="2" fill="#7fae83"/><circle cx="40" cy="60" r="4" fill="#e8b04b"/><circle cx="54" cy="60" r="4" fill="#7fae83"/><path d="M74 24 L82 16 M80 30 L90 26 M78 38 L88 38" stroke="#9fb4c9" stroke-width="3" stroke-linecap="round"/>', size);
+    return this.w('<rect x="24" y="28" width="52" height="44" rx="7" fill="#41545e"/><rect x="32" y="38" width="36" height="11" rx="3" fill="#7fae83"/><circle cx="38" cy="60" r="4.4" fill="#e8b04b"/><circle cx="52" cy="60" r="4.4" fill="#7fae83"/><circle cx="66" cy="60" r="4.4" fill="#7fae83"/><path d="M76 22 L84 14 M82 28 L92 24 M80 36 L90 36" stroke="#9fb4c9" stroke-width="3" stroke-linecap="round"/>', size);
   },
   window: function(size){
-    return this.w('<rect x="20" y="22" width="60" height="58" rx="4" fill="#3a4a52"/><rect x="26" y="28" width="48" height="46" fill="#5d7f8a"/><line x1="50" y1="28" x2="50" y2="74" stroke="#3a4a52" stroke-width="4"/><line x1="26" y1="51" x2="74" y2="51" stroke="#3a4a52" stroke-width="4"/>', size);
+    return this.w('<rect x="20" y="22" width="60" height="58" rx="5" fill="#41545e"/><rect x="26" y="28" width="48" height="46" fill="#6b8f9a"/><line x1="50" y1="28" x2="50" y2="74" stroke="#41545e" stroke-width="4"/><line x1="26" y1="51" x2="74" y2="51" stroke="#41545e" stroke-width="4"/><circle cx="70" cy="70" r="3" fill="#e8b04b"/>', size);
   },
   leaf: function(size){
-    return this.w('<path d="M20 70 Q30 30 70 24 Q74 62 34 76 Z" fill="#4a7d52"/><path d="M34 68 Q46 52 64 40" stroke="#2f5539" stroke-width="3" fill="none"/>', size);
+    return this.w('<path d="M20 70 Q30 30 70 24 Q74 62 34 76 Z" fill="#4f8457"/><path d="M34 68 Q46 52 64 40" stroke="#2f5539" stroke-width="3" fill="none"/>', size);
+  },
+  guard: function(size){
+    return this.w('<circle cx="50" cy="42" r="17" fill="#e0c9a8"/><path d="M33 42 Q50 18 67 42" fill="#5b3d28"/><rect x="34" y="58" width="32" height="30" rx="6" fill="#3d5a8a"/><circle cx="43" cy="42" r="3.2" fill="#241610"/><circle cx="57" cy="42" r="3.2" fill="#241610"/>', size);
   }
 };
 
@@ -302,8 +360,7 @@ function bindTop(){
   if (lb) lb.onclick = function(){
     LANG = (LANG === "zh") ? "en" : "zh";
     Save.save();
-    if (idx < LEVELS.length && document.getElementById("stage")) renderLevel();
-    else intro();
+    if (document.getElementById("stage")) renderLevel(); else intro();
   };
   var m = document.getElementById("muteBtn");
   if (m) m.onclick = function(){
@@ -319,7 +376,8 @@ function renderLevel(){
   locked = false;
   app.innerHTML = topHTML() +
     '<div class="card">' +
-      '<div class="kicker">' + T("第 " + (idx+1) + " / " + LEVELS.length + " 关", "Level " + (idx+1) + " / " + LEVELS.length) + "</div>" +
+      '<div class="kicker"><span>' + T("第 " + (idx+1) + " / " + LEVELS.length + " 关", "Level " + (idx+1) + " / " + LEVELS.length) + "</span>" +
+      '<span class="goalTag">' + L.goal[LANG === "en" ? 1 : 0] + "</span></div>" +
       "<h2>" + (LANG === "en" ? L.t[1] : L.t[0]) + "</h2>" +
       '<p class="story">' + (LANG === "en" ? L.s[1] : L.s[0]) + "</p>" +
       '<div class="stage" id="stage"></div>' +
@@ -352,9 +410,7 @@ function pass(){
   b.innerHTML = "";
   var btn = document.createElement("button");
   btn.className = "btn primary";
-  btn.textContent = (idx === LEVELS.length - 1)
-    ? T("看看结局 →", "See the ending →")
-    : T("下一关 →", "Next →");
+  btn.textContent = (idx === LEVELS.length - 1) ? T("看看结局 →", "See the ending →") : T("下一关 →", "Next →");
   btn.onclick = function(){
     if (idx === LEVELS.length - 1) ending();
     else { idx++; renderLevel(); }
@@ -381,11 +437,24 @@ function retry(fn){
   b.appendChild(btn);
 }
 
-/* ================= 1 推石 ================= */
+function budgetBar(cur, max){
+  var pct = Math.max(0, Math.min(100, cur / max * 100));
+  return '<div class="bar"><i style="width:' + pct + '%"></i></div>';
+}
+
+/* ============ 1 推石（限步 + 障碍） ============ */
 function L1(){
-  var W = 5, H = 5;
-  var MAP = [".....", ".#.#.", "..S.H", ".#.#.", "P.T.."];
-  var p = {c:0, r:4}, s = {c:2, r:2}, T2 = {c:2, r:4};
+  var W = 6, H = 6;
+  var MAP = [
+    "......",
+    ".#.#..",
+    "..R..H",
+    ".#.#..",
+    ".#.#..",
+    "P.T..."
+  ];
+  var p = {c:0, r:5}, s = {c:2, r:2}, T2 = {c:3, r:5};
+  var steps = 0, MAX = 20;
   var stage = document.getElementById("stage");
 
   function isWall(c, r){
@@ -394,22 +463,24 @@ function L1(){
   }
 
   function draw(){
-    var h = '<div class="grid g5">';
+    var h = '<div class="grid g6">';
     for (var r=0;r<H;r++){
       for (var c=0;c<W;c++){
         var ch = MAP[r].charAt(c);
         var inner = "";
         if (T2.c === c && T2.r === r) inner += '<span class="goal"></span>';
-        if (ch === "H") inner += Art.hive(26);
-        if (s.c === c && s.r === r) inner += Art.rock(26);
-        if (p.c === c && p.r === r) inner += Art.bear(28);
+        if (ch === "H") inner += Art.hive(28);
+        if (s.c === c && s.r === r) inner += Art.rock(28);
+        if (p.c === c && p.r === r) inner += Art.bear(30, true);
         h += '<div class="cell' + (ch === "#" ? " wall" : " land") + '">' + inner + "</div>";
       }
     }
     h += "</div>";
+    h += budgetBar(MAX - steps, MAX);
     h += '<div class="pad"><div class="row"><button data-d="u">↑</button></div>' +
          '<div class="row"><button data-d="l">←</button><button data-d="d">↓</button><button data-d="r">→</button></div></div>';
-    h += '<div class="small">' + T("把石头推进虚线圆圈，给蜂箱腾地方。", "Push the rock onto the dashed circle to free the hive.") + "</div>";
+    h += '<div class="small">' + T("步数 " + (MAX - steps) + " / " + MAX + " ｜ 把石头推进虚线坑，至少要绕两次路。",
+      "Steps " + (MAX - steps) + " / " + MAX + " ｜ Push the rock into the pit — the path bends twice.") + "</div>";
     stage.innerHTML = h;
     var bs = stage.querySelectorAll("[data-d]");
     for (var i=0;i<bs.length;i++){
@@ -418,6 +489,7 @@ function L1(){
   }
 
   function mv(d){
+    if (steps >= MAX) return;
     var map = {u:[0,-1], d:[0,1], l:[-1,0], r:[1,0]};
     var dd = map[d];
     var nc = p.c + dd[0], nr = p.r + dd[1];
@@ -428,44 +500,56 @@ function L1(){
       s.c = sc; s.r = sr;
     }
     p.c = nc; p.r = nr;
-    Snd.sfx("tap");
+    steps++;
+    Snd.sfx("step");
     if (s.c === T2.c && s.r === T2.r){ draw(); pass(); return; }
+    if (steps >= MAX){
+      draw();
+      fail(T("步数用完了，石头还卡在半路", "Out of steps — the rock never made it."));
+      retry(function(){ L1(); });
+      return;
+    }
     draw();
   }
 
   draw();
 }
 
-/* ================= 2 诱饵迷宫 ================= */
+/* ============ 2 巡逻守卫迷宫 ============ */
 function L2(){
   var M = [
-    [0,0,0,0,4],
-    [1,0,1,0,0],
-    [0,0,0,0,1],
-    [0,1,0,2,0],
-    [0,0,0,0,0]
+    [0,0,0,0,0,4],
+    [0,1,1,0,1,0],
+    [0,0,0,0,1,0],
+    [1,1,0,1,0,0],
+    [0,0,0,0,0,1],
+    [0,1,0,1,0,0]
   ];
-  var p = {c:0, r:4};
-  var steps = 0, MAX = 10, over = false;
+  var p = {c:0, r:5};
+  var guardPath = [[3,0],[3,1],[3,2],[3,3],[2,3],[2,2],[2,1],[2,0]];
+  var gi = 0;
+  var steps = 0, MAX = 18, over = false;
   var stage = document.getElementById("stage");
 
   function draw(){
-    var h = '<div class="grid g5">';
-    for (var r=0;r<5;r++){
-      for (var c=0;c<5;c++){
+    var g = guardPath[gi];
+    var h = '<div class="grid g6">';
+    for (var r=0;r<6;r++){
+      for (var c=0;c<6;c++){
         var v = M[r][c];
         var inner = "";
         if (v === 4) inner += Art.hive(26);
-        else if (v === 2) inner += Art.leaf(24);
-        if (p.c === c && p.r === r) inner += Art.bear(28);
+        if (g[0] === c && g[1] === r) inner += Art.guard(26);
+        if (p.c === c && p.r === r) inner += Art.bear(28, true);
         h += '<div class="cell' + (v === 1 ? " wall" : " land") + '">' + inner + "</div>";
       }
     }
     h += "</div>";
+    h += budgetBar(MAX - steps, MAX);
     h += '<div class="pad"><div class="row"><button data-d="u">↑</button></div>' +
          '<div class="row"><button data-d="l">←</button><button data-d="d">↓</button><button data-d="r">→</button></div></div>';
-    h += '<div class="small">' + T("行动力 " + Math.max(0, MAX - steps) + " / " + MAX + " ｜ 踩到诱饵会被拖住（多耗 2 点）",
-      "Moves " + Math.max(0, MAX - steps) + " / " + MAX + " ｜ Decoys cost 2 extra moves") + "</div>";
+    h += '<div class="small">' + T("步数 " + (MAX - steps) + " / " + MAX + " ｜ 守卫每步走一格，撞上就被手电筒照到。",
+      "Steps " + (MAX - steps) + " / " + MAX + " ｜ The guard moves each step — don't get caught in the beam.") + "</div>";
     stage.innerHTML = h;
     var bs = stage.querySelectorAll("[data-d]");
     for (var i=0;i<bs.length;i++){
@@ -477,15 +561,23 @@ function L2(){
     var map = {u:[0,-1], d:[0,1], l:[-1,0], r:[1,0]};
     var dd = map[d];
     var nc = p.c + dd[0], nr = p.r + dd[1];
-    if (nc < 0 || nc > 4 || nr < 0 || nr > 4) return;
+    if (nc < 0 || nc > 5 || nr < 0 || nr > 5) return;
     if (M[nr][nc] === 1) return;
-    steps += (M[nr][nc] === 2 ? 2 : 1);
     p.c = nc; p.r = nr;
-    Snd.sfx("tap");
-    if (M[nr][nc] === 4){ draw(); pass(); return; }
-    if (steps > MAX){
+    steps++;
+    gi = (gi + 1) % guardPath.length;
+    Snd.sfx("step");
+    var g = guardPath[gi];
+    if (p.c === g[0] && p.r === g[1]){
       over = true; draw();
-      fail(T("行动力用完了——熊被诱饵拖住，今晚没吃上", "Out of moves — the decoys kept it busy all night."));
+      fail(T("被守卫撞个正着", "Caught by the guard."));
+      retry(function(){ L2(); });
+      return;
+    }
+    if (M[nr][nc] === 4){ draw(); pass(); return; }
+    if (steps >= MAX){
+      over = true; draw();
+      fail(T("绕太久了，天快亮了", "Too slow — dawn is coming."));
       retry(function(){ L2(); });
       return;
     }
@@ -495,16 +587,17 @@ function L2(){
   draw();
 }
 
-/* ================= 3 挖地道 ================= */
+/* ============ 3 挖地道（12 格 + 体力） ============ */
 function L3(){
-  var MAT = ["soil","concrete","soil","rock","soil","soil","soil","concrete"];
-  var NAMES = {soil:[ "泥土","Soil" ], concrete:[ "混凝土","Concrete" ], rock:[ "岩石","Rock" ]};
+  var MAT = ["soil","soil","concrete","soil","soil","soil","soil","rock","soil","soil","concrete","soil"];
+  var NAMES = {soil:["泥土","Soil"], concrete:["混凝土","Concrete"], rock:["岩石","Rock"]};
   var ICON = {soil:"🟫", concrete:"⬜", rock:"🪨"};
   var picked = [];
+  var hp = 2;
   var stage = document.getElementById("stage");
 
   function draw(){
-    var h = '<div class="row8">';
+    var h = '<div class="row12">';
     for (var i=0;i<MAT.length;i++){
       var m = MAT[i];
       var sel = picked.indexOf(i) >= 0;
@@ -513,7 +606,7 @@ function L3(){
              '<span class="nm">' + (LANG === "en" ? NAMES[m][1] : NAMES[m][0]) + "</span></button>";
     }
     h += "</div>";
-    h += '<div class="small">' + T("选 3 格连在一起的「泥土」，熊从下面钻进去。", "Pick 3 touching soil tiles — that's the tunnel.") + "</div>";
+    h += '<div class="small">' + T("选 4 格连在一起的泥土（体力 " + hp + "/2，挖错扣 1）", "Pick 4 touching soil tiles (stamina " + hp + "/2, a wrong pick costs 1)") + "</div>";
     stage.innerHTML = h;
     var bs = stage.querySelectorAll(".mat");
     for (var j=0;j<bs.length;j++){
@@ -524,41 +617,49 @@ function L3(){
   function pick(i){
     var k = picked.indexOf(i);
     if (k >= 0){ picked.splice(k, 1); Snd.sfx("tap"); draw(); return; }
-    if (picked.length >= 3) return;
+    if (picked.length >= 4) return;
     picked.push(i);
-    Snd.sfx("tap");
+    Snd.sfx("pick");
     draw();
-    if (picked.length === 3) check();
+    if (picked.length === 4) check();
   }
 
   function check(){
     var s = picked.slice().sort(function(a,b){ return a - b; });
-    var allSoil = MAT[s[0]] === "soil" && MAT[s[1]] === "soil" && MAT[s[2]] === "soil";
-    var cont = (s[1] === s[0] + 1) && (s[2] === s[1] + 1);
+    var allSoil = true;
+    for (var i=0;i<4;i++) if (MAT[s[i]] !== "soil") allSoil = false;
+    var cont = true;
+    for (var j=1;j<4;j++) if (s[j] !== s[j-1] + 1) cont = false;
     if (allSoil && cont){ pass(); return; }
-    fail(allSoil
-      ? T("要连着三格——熊得挖出一条通道", "They must be three in a row — the bear needs a tunnel.")
-      : T("挖到混凝土和岩石了，白费力气", "That's concrete and rock — wasted effort."));
+    hp--;
+    Snd.sfx("bee");
     picked = [];
     draw();
-    retry(function(){ L3(); });
+    if (hp <= 0){
+      fail(T("体力耗尽，熊被塌方逼退", "Out of stamina — the tunnel collapses."));
+      retry(function(){ L3(); });
+      return;
+    }
+    fail(T("这一铲子挖空了（体力 -1）", "Wrong spot (stamina -1)"));
   }
 
   draw();
 }
 
-/* ================= 4 借树搭枝 ================= */
+/* ============ 4 借树（有风） ============ */
 function L4(){
   var stage = document.getElementById("stage");
-  var theta = 70, done = false;
+  var theta = 45, done = false;
+  var wind = 4;
 
   stage.innerHTML =
     '<div class="sliderWrap">' +
-      '<input type="range" min="0" max="90" value="70" id="ang">' +
+      '<input type="range" min="10" max="80" value="45" id="ang">' +
       '<div class="readout" id="ro"></div>' +
       '<div class="hint" id="hint"></div>' +
     "</div>" +
-    '<div class="small">' + T("树高 3.0m，树枝长 2.0m；屋檐在水平 1.5m、高 3.5m 处。", "Tree 3.0 m, branch 2.0 m; the eaves sit 1.5 m out and 3.5 m up.") + "</div>";
+    '<div class="small">' + T("树高 3.0m、枝长 2.0m；屋檐水平 1.5m、高 3.5m。今天有风，" + (wind > 0 ? "向右" : "向左") + "推 0.2m。",
+      "Tree 3.0 m, branch 2.0 m; eaves at 1.5 m out, 3.5 m up. Wind pushes " + (wind > 0 ? "right" : "left") + " 0.2 m today.") + "</div>";
 
   var sl = stage.querySelector("#ang");
   var ro = stage.querySelector("#ro");
@@ -566,18 +667,19 @@ function L4(){
 
   function calc(t){
     var rad = t * Math.PI / 180;
-    return { tx: 2 * Math.sin(rad), ty: 3 + 2 * Math.cos(rad) };
+    var drift = wind * 0.05;
+    return { tx: 2 * Math.sin(rad) + drift, ty: 3 + 2 * Math.cos(rad) };
   }
 
   function upd(){
     var v = calc(theta), hint, ok = false;
-    if (theta < 30) hint = T("太贴着树干，使不上劲", "Too close to the trunk — no leverage");
-    else if (v.tx > 1.5) hint = T("树枝够不到货柜屋顶", "The branch falls short of the roof");
-    else if (v.ty < 3.5) hint = T("搭上去了，但高度不够", "Touching, but not high enough");
-    else { hint = T("正好搭在屋檐上 ✓", "Lands right on the eaves ✓"); ok = true; }
+    if (theta < 30) hint = T("太贴着树干，使不上劲", "Too close to the trunk");
+    else if (v.tx > 1.5) hint = T("树枝够不到货柜屋顶", "Falls short of the roof");
+    else if (v.ty < 3.5) hint = T("搭上去了，但高度不够", "Touching, not high enough");
+    else { hint = T("正好搭在屋檐上 ✓", "Lands on the eaves ✓"); ok = true; }
     ro.innerHTML = T("角度", "Angle") + " <b>" + theta + "°</b> ｜ " +
-      T("末端 水平 " + v.tx.toFixed(1) + "m / 高 " + v.ty.toFixed(1) + "m",
-        "Tip " + v.tx.toFixed(1) + " m out / " + v.ty.toFixed(1) + " m up");
+      T("实际末端 " + v.tx.toFixed(2) + "m / 高 " + v.ty.toFixed(2) + "m",
+        "Actual tip " + v.tx.toFixed(2) + " m / " + v.ty.toFixed(2) + " m up");
     hh.textContent = hint;
     hh.className = "hint" + (ok ? " ok" : "");
   }
@@ -592,9 +694,9 @@ function L4(){
   btn.onclick = function(){
     if (done) return;
     var v = calc(theta);
-    if (theta < 30) fail(T("太陡，熊一踩就滑下来", "Too steep — the bear slides right off"));
-    else if (v.tx > 1.5) fail(T("树枝够不到屋顶，熊挂在半空", "The branch doesn't reach the roof"));
-    else if (v.ty < 3.5) fail(T("高度不够，熊上不去", "Not high enough to climb"));
+    if (theta < 30) fail(T("太陡，熊一踩就滑", "Too steep — the bear slips"));
+    else if (v.tx > 1.5) fail(T("被风吹得更偏了，够不着", "The wind pushes it wide of the roof"));
+    else if (v.ty < 3.5) fail(T("高度不够", "Not high enough"));
     else { done = true; pass(); }
   };
   b.appendChild(btn);
@@ -602,22 +704,24 @@ function L4(){
   upd();
 }
 
-/* ================= 5 避蜂 ================= */
+/* ============ 5 避蜂（12 波 + 加速） ============ */
 function L5(){
   var stage = document.getElementById("stage");
-  var seq = ["u","r","d","l","r","u","l","d"];
+  var seq = ["u","l","r","d","u","d","l","r","d","u","r","l"];
   var AR = {u:"⬆️", r:"➡️", d:"⬇️", l:"⬅️"};
-  var miss = 0, over = false, resolve = null;
+  var miss = 0, combo = 0, over = false, resolve = null;
 
   stage.innerHTML =
-    '<div class="waveBox"><div class="arrow" id="arrow">' + Art.bee(52) + "</div>" +
-      '<div class="sub" id="sub">' + T("蜜蜂要来了，看清方向，用毛皮挡住", "Here comes the swarm — block the right side") + "</div></div>" +
+    '<div class="waveBox"><div class="combo" id="combo"></div>' +
+      '<div class="waveArrow" id="arrow">' + Art.bee(50) + "</div>" +
+      '<div class="sub" id="sub">' + T("12 波，反应时间越来越短", "12 waves — the window keeps shrinking") + "</div></div>" +
     '<div class="pad"><div class="row"><button data-d="u">⬆️</button></div>' +
       '<div class="row"><button data-d="l">⬅️</button><button data-d="d">⬇️</button><button data-d="r">➡️</button></div></div>' +
-    '<div class="small">' + T("错 2 次就被蜇回森林。", "Two misses and you're stung back to the forest.") + "</div>";
+    '<div class="small">' + T("错 3 次才失败，连击越多越快。", "Three misses fail. Combos speed it up.") + "</div>";
 
   var arrow = stage.querySelector("#arrow");
   var sub = stage.querySelector("#sub");
+  var comboEl = stage.querySelector("#combo");
 
   var bs = stage.querySelectorAll("[data-d]");
   for (var i=0;i<bs.length;i++){
@@ -638,58 +742,61 @@ function L5(){
     if (over) return;
     if (i >= seq.length){ pass(); return; }
     var dir = seq[i];
+    var window_ms = Math.max(650, 1150 - i * 35 - combo * 40);
     arrow.innerHTML = AR[dir];
     sub.textContent = T("第 " + (i+1) + " / " + seq.length + " 波", "Wave " + (i+1) + " / " + seq.length);
-    clickWait(1100).then(function(got){
+    comboEl.textContent = combo >= 2 ? ("COMBO x" + combo) : "";
+    clickWait(window_ms).then(function(got){
       if (over) return;
-      if (got === null){
-        miss++;
-        arrow.innerHTML = "💥";
-        sub.textContent = T("没挡住（" + miss + "/2）", "Missed (" + miss + "/2)");
-        Snd.sfx("bee");
-      } else if (got !== dir){
-        miss++;
-        arrow.innerHTML = "💥";
-        sub.textContent = T("挡错边（" + miss + "/2）", "Wrong side (" + miss + "/2)");
-        Snd.sfx("bee");
-      } else {
+      if (got === dir){
+        combo++;
         arrow.innerHTML = "🛡️";
         sub.textContent = T("挡住了", "Blocked");
-        Snd.sfx("tap");
+        Snd.sfx("ok");
+      } else {
+        miss++;
+        combo = 0;
+        arrow.innerHTML = "💥";
+        sub.textContent = (got === null ? T("没挡住", "Missed") : T("挡错边", "Wrong side")) + "（" + miss + "/3）";
+        Snd.sfx("bee");
       }
-      if (miss >= 2){
+      if (miss >= 3){
         over = true;
         arrow.innerHTML = "🐝🐝🐝";
-        fail(T("被蜇了两次，熊被赶回森林", "Stung twice — the bear retreats to the forest."));
+        fail(T("被蜇了三次，熊撤退", "Stung three times — the bear retreats."));
         retry(function(){ L5(); });
         return;
       }
-      wait(260).then(function(){ next(i + 1); });
+      wait(200).then(function(){ next(i + 1); });
     });
   }
 
   next(0);
 }
 
-/* ================= 6 蜂巢分层 ================= */
+/* ============ 6 蜂巢（5 层 + 空层） ============ */
 function L6(){
   var stage = document.getElementById("stage");
   var layers = [
-    { k:"larva", nm:["幼虫","Larvae"], d:["最软，蛋白质最多","Softest — most protein"], art:"larva" },
-    { k:"pupa",  nm:["蜂蛹","Pupae"],  d:["半软，蛋白质和脂肪","Firm — protein and fat"], art:"pupa" },
-    { k:"honey", nm:["蜂蜜","Honey"],  d:["最后才轮到，补热量的甜点","Dessert — calories last"], art:"honey" }
+    { k:"larva", nm:["幼虫","Larvae"], d:["最软，蛋白质最多","Softest — most protein"], art:"larva", empty:false },
+    { k:"wax",   nm:["蜡封","Wax cap"], d:["硬的，里面是空的","Hard, and empty inside"], art:"wax", empty:true },
+    { k:"pupa",  nm:["蜂蛹","Pupae"], d:["半软，蛋白质和脂肪","Firm — protein and fat"], art:"pupa", empty:false },
+    { k:"honey", nm:["蜂蜜","Honey"], d:["最后才轮到，补热量","Dessert — calories last"], art:"honey", empty:false }
   ];
   var ORDER = ["larva","pupa","honey"];
   var state = {larva:0, pupa:0, honey:0};
-  var step = 0, bees = 0;
+  var step = 0, bees = 0, locked2 = false;
 
   function draw(){
     var h = '<div class="layers">';
     for (var i=0;i<layers.length;i++){
       var L = layers[i];
-      var open = state[L.k] >= 2;
-      var pips = "";
-      for (var j=0;j<2;j++) pips += (j < (2 - state[L.k]) ? "●" : "○");
+      var open = !L.empty && state[L.k] >= 2;
+      var pips = L.empty ? "✕" : "";
+      if (!L.empty){
+        pips = "";
+        for (var j=0;j<2;j++) pips += (j < (2 - state[L.k]) ? "●" : "○");
+      }
       h += '<button class="layer' + (open ? " open" : "") + '" data-k="' + L.k + '">' +
              '<span class="ic">' + Art[L.art](26) + "</span>" +
              '<span class="nm">' + (LANG === "en" ? L.nm[1] : L.nm[0]) + "</span>" +
@@ -697,58 +804,76 @@ function L6(){
              '<span class="pips">' + pips + "</span></button>";
     }
     h += "</div>";
-    h += '<div class="small">' + T("每层要撕两下；顺序错会惊动蜜蜂（3 次就失败）。", "Two tears per layer. Wrong order wakes the bees (3 strikes).") + "</div>";
+    h += '<div class="small">' + T("按熊的吃法撕开：先软后硬、先蛋白后蜜（3 次失误失败）。", "Tear in the bear's order: soft first, protein before honey (3 strikes).") + "</div>";
     stage.innerHTML = h;
     var bs = stage.querySelectorAll(".layer");
     for (var n=0;n<bs.length;n++){
-      bs[n].onclick = (function(k){ return function(){ if(!locked) hit(k); }; })(bs[n].getAttribute("data-k"));
+      bs[n].onclick = (function(k){ return function(){ if(!locked2) hit(k); }; })(bs[n].getAttribute("data-k"));
     }
   }
 
   function hit(k){
-    if (locked || state[k] >= 2) return;
+    if (locked2) return;
+    var L = null;
+    for (var i=0;i<layers.length;i++) if (layers[i].k === k) L = layers[i];
+    if (!L || L.empty){
+      bees++;
+      fail(T("蜡封是空的——白咬一口（" + bees + "/3）", "The wax cap is empty — wasted bite (" + bees + "/3)"));
+      Snd.sfx("bee");
+      if (bees >= 3){ locked2 = true; retry(function(){ L6(); }); }
+      return;
+    }
+    if (state[k] >= 2) return;
     if (ORDER[step] !== k){
       bees++;
-      fail(T("顺序不对——熊先吃的是软的那层（蜜蜂 " + bees + "/3）", "Wrong order — start with the soft layer (bees " + bees + "/3)"));
+      fail(T("顺序不对——先吃软的那层（" + bees + "/3）", "Wrong order — the soft layer comes first (" + bees + "/3)"));
       Snd.sfx("bee");
-      if (bees >= 3) retry(function(){ L6(); });
+      if (bees >= 3){ locked2 = true; retry(function(){ L6(); }); }
       return;
     }
     state[k]++;
     Snd.sfx("tap");
     if (state[k] === 2) step++;
     draw();
-    if (state.larva >= 2 && state.pupa >= 2 && state.honey >= 2) pass();
+    if (state.larva >= 2 && state.pupa >= 2 && state.honey >= 2){
+      locked2 = true;
+      pass();
+    }
   }
 
   draw();
 }
 
-/* ================= 7 蜂蜜盲测 ================= */
+/* ============ 7 蜂蜜盲测（两轮） ============ */
 function L7(){
   var stage = document.getElementById("stage");
   var bowls = [
-    { k:"anz",      nm:["安泽尔蜜","Anzer honey"],     sub:["高山野花，深琥珀色","Alpine wildflowers, deep amber"], c:"#8a5a1e" },
-    { k:"flower",   nm:["百花蜜","Wildflower honey"],  sub:["金黄，花香柔和","Golden, soft floral"], c:"#e2a032" },
-    { k:"chestnut", nm:["栗树蜜","Chestnut honey"],    sub:["深色，入口带苦味","Dark, bitter finish"], c:"#5b3a1c" },
-    { k:"jam",      nm:["酸樱桃果酱","Sour cherry jam"], sub:["土耳其早餐常客（对照组）","Turkish breakfast staple (control)"], c:"#a8324a" }
+    { k:"anz",      nm:["安泽尔蜜","Anzer honey"],     sub:["高山野花，深琥珀色","Alpine, deep amber"], c:"#8a5a1e" },
+    { k:"flower",   nm:["百花蜜","Wildflower"],        sub:["金黄，花香柔和","Golden, soft floral"], c:"#e2a032" },
+    { k:"chestnut", nm:["栗树蜜","Chestnut"],          sub:["深色，入口带苦","Dark, bitter finish"], c:"#5b3a1c" },
+    { k:"jam",      nm:["酸樱桃果酱","Cherry jam"],    sub:["对照组","Control"], c:"#a8324a" }
   ];
   var ORDER = ["anz","flower","chestnut","jam"];
   var order = [];
+  var round = 1;
 
   function draw(){
-    var h = '<div class="bowls">';
+    var h = '<div class="kicker" style="justify-content:center;margin-bottom:8px">' +
+      T("第 " + round + " / 2 轮" + (round === 2 ? "（文字已隐藏，凭记忆）" : ""),
+        "Round " + round + " / 2" + (round === 2 ? " (labels hidden — use memory)" : "")) + "</div>";
+    h += '<div class="bowls">';
     for (var i=0;i<bowls.length;i++){
       var b = bowls[i];
       var pos = order.indexOf(b.k);
+      var showName = (round === 1);
       h += '<button class="bowl' + (pos >= 0 ? " picked" : "") + '" data-k="' + b.k + '">' +
              '<span class="rank">' + (pos >= 0 ? (pos + 1) : "?") + "</span>" +
-             '<span class="pic">' + Art.bowl(34, b.c) + "</span>" +
-             '<span class="nm">' + (LANG === "en" ? b.nm[1] : b.nm[0]) + "</span>" +
-             '<span class="sub">' + (LANG === "en" ? b.sub[1] : b.sub[0]) + "</span></button>";
+             '<span class="pic">' + Art.bowl(32, b.c) + "</span>" +
+             '<span class="nm">' + (showName ? (LANG === "en" ? b.nm[1] : b.nm[0]) : "？？？") + "</span>" +
+             '<span class="sub">' + (showName ? (LANG === "en" ? b.sub[1] : b.sub[0]) : T("凭颜色判断","Judge by color")) + "</span></button>";
     }
     h += "</div>";
-    h += '<div class="small">' + T("按熊的「第一口」顺序点：它先吃哪碗？", "Tap in the order the bear bites — which bowl first?") + "</div>";
+    h += '<div class="small">' + T("按熊的第一口顺序点。第二轮碗的位置会打乱。", "Tap in the bear's bite order. Bowls reshuffle in round two.") + "</div>";
     stage.innerHTML = h;
     var bs = stage.querySelectorAll(".bowl");
     for (var j=0;j<bs.length;j++){
@@ -759,7 +884,7 @@ function L7(){
   function pick(k){
     if (locked || order.indexOf(k) >= 0) return;
     order.push(k);
-    Snd.sfx("tap");
+    Snd.sfx("pick");
     draw();
     if (order.length === 4) check();
   }
@@ -767,40 +892,51 @@ function L7(){
   function check(){
     var ok = true;
     for (var i=0;i<4;i++) if (order[i] !== ORDER[i]) ok = false;
-    if (ok){ pass(); return; }
-    fail(T("熊的鼻子不这么排——它第一口吃的是最贵的那碗", "The bear's nose disagrees — it goes for the priciest bowl first."));
-    order = [];
-    draw();
-    retry(function(){ L7(); });
+    if (!ok){
+      fail(T("顺序不对——它第一口是最贵那碗", "Wrong order — the priciest bowl comes first."));
+      order = []; draw();
+      retry(function(){ L7(); });
+      return;
+    }
+    if (round === 1){
+      round = 2; order = [];
+      bowls.sort(function(){ return Math.random() - 0.5; });
+      Snd.sfx("ok");
+      draw();
+      return;
+    }
+    pass();
   }
 
   draw();
 }
 
-/* ================= 8 面包盲测 ================= */
+/* ============ 8 面包盲测（5 种） ============ */
 function L8(){
   var stage = document.getElementById("stage");
   var breads = [
-    { k:"rye",   nm:["全麦麸皮面包","Whole-wheat bran"], sub:["特拉布宗当地传统做法","Trabzon's local classic"] },
-    { k:"sour",  nm:["酸种面包","Sourdough"],           sub:["天然酵母发酵","Naturally leavened"] },
-    { k:"plain", nm:["市场一般面包","Market bread"],    sub:["工厂货，最便宜","Factory loaf, cheapest"] }
+    { k:"rye",   nm:["全麦麸皮","Whole-wheat bran"], sub:["当地传统","Local classic"] },
+    { k:"sour",  nm:["酸种","Sourdough"],           sub:["天然酵母","Naturally leavened"] },
+    { k:"corn",  nm:["玉米面包","Corn bread"],      sub:["黑海沿岸常见","Common on the coast"] },
+    { k:"white", nm:["白面包","White loaf"],        sub:["松软但没味道","Soft but bland"] },
+    { k:"plain", nm:["市场面包","Market bread"],    sub:["工厂货","Factory loaf"] }
   ];
-  var ORDER = ["rye","sour","plain"];
+  var ORDER = ["rye","sour","corn","white","plain"];
   var order = [];
 
   function draw(){
-    var h = '<div class="bowls">';
+    var h = '<div class="bowls" style="grid-template-columns:1fr 1fr">';
     for (var i=0;i<breads.length;i++){
       var b = breads[i];
       var pos = order.indexOf(b.k);
       h += '<button class="bowl' + (pos >= 0 ? " picked" : "") + '" data-k="' + b.k + '">' +
              '<span class="rank">' + (pos >= 0 ? (pos + 1) : "?") + "</span>" +
-             '<span class="pic">' + Art.bread(34) + "</span>" +
+             '<span class="pic">' + Art.bread(30) + "</span>" +
              '<span class="nm">' + (LANG === "en" ? b.nm[1] : b.nm[0]) + "</span>" +
              '<span class="sub">' + (LANG === "en" ? b.sub[1] : b.sub[0]) + "</span></button>";
     }
     h += "</div>";
-    h += '<div class="small">' + T("三种面包，熊按喜欢程度排。", "Rank the breads by the bear's preference.") + "</div>";
+    h += '<div class="small">' + T("五种面包按熊的喜欢程度排。", "Rank five breads by preference.") + "</div>";
     stage.innerHTML = h;
     var bs = stage.querySelectorAll(".bowl");
     for (var j=0;j<bs.length;j++){
@@ -811,76 +947,77 @@ function L8(){
   function pick(k){
     if (locked || order.indexOf(k) >= 0) return;
     order.push(k);
-    Snd.sfx("tap");
+    Snd.sfx("pick");
     draw();
-    if (order.length === 3) check();
+    if (order.length === 5) check();
   }
 
   function check(){
     var ok = true;
-    for (var i=0;i<3;i++) if (order[i] !== ORDER[i]) ok = false;
+    for (var i=0;i<5;i++) if (order[i] !== ORDER[i]) ok = false;
     if (ok){ pass(); return; }
-    fail(T("熊还是认当地最传统的那个味道", "The bear still prefers the local classic."));
-    order = [];
-    draw();
+    fail(T("熊还是认当地最传统的味道", "The bear still prefers the local classic."));
+    order = []; draw();
     retry(function(){ L8(); });
   }
 
   draw();
 }
 
-/* ================= 9 撬窗 ================= */
+/* ============ 9 撬窗（密码锁） ============ */
 function L9(){
   var stage = document.getElementById("stage");
-  var steps = [
-    { k:"seam", nm:["扒窗缝","Wedge the gap"], d:["先用爪子插进窗框缝隙","Claws into the frame gap first"] },
-    { k:"lock", nm:["撬门锁","Pry the latch"], d:["缝隙开了才够得到锁舌","Only then can it reach the latch"] },
-    { k:"push", nm:["顶开窗","Shoulder it open"], d:["锁舌一松，用肩膀顶开","Once loose, shove with the shoulder"] }
-  ];
-  var ORDER = ["seam","lock","push"];
-  var SHOW = [2,0,1];
-  var built = [];
+  var nums = [0,0,0];
+  var ANSWER = [5,2,8];
 
   function draw(){
-    var h = '<div class="layers">';
-    for (var i=0;i<SHOW.length;i++){
-      var L = steps[SHOW[i]];
-      var done = built.indexOf(L.k) >= 0;
-      h += '<button class="layer' + (done ? " open" : "") + '" data-k="' + L.k + '">' +
-             '<span class="ic">' + Art.window(26) + "</span>" +
-             '<span class="nm">' + (LANG === "en" ? L.nm[1] : L.nm[0]) + "</span>" +
-             '<span class="d">' + (LANG === "en" ? L.d[1] : L.d[0]) + "</span>" +
-             '<span class="pips">' + (done ? "●" : "○") + "</span></button>";
+    var h = '<div class="dial">';
+    for (var i=0;i<3;i++){
+      h += '<div class="dialBox"><div class="num">' + nums[i] + "</div>" +
+           '<div class="btns2"><button data-i="' + i + '" data-v="-1">−</button>' +
+           '<button data-i="' + i + '" data-v="1">+</button></div></div>';
     }
     h += "</div>";
-    h += '<div class="small">' + T("按熊实际动手的顺序点——顺序错了会惊动屋里的人。", "Tap in the order the bear works — wrong order wakes the house.") + "</div>";
+    h += '<div class="clues">' +
+      "① " + T("三个数加起来是 15", "The three numbers add up to 15") + "<br>" +
+      "② " + T("第一个数比第二个大 3", "The first is 3 more than the second") + "<br>" +
+      "③ " + T("第三个数比第一个大 3", "The third is 3 more than the first") +
+      "</div>";
+    h += '<div class="small">' + T("推出三个数字，再顶开铁窗。", "Work out the three digits, then shoulder the window open.") + "</div>";
     stage.innerHTML = h;
-    var bs = stage.querySelectorAll(".layer");
-    for (var n=0;n<bs.length;n++){
-      bs[n].onclick = (function(k){ return function(){ if(!locked) pick(k); }; })(bs[n].getAttribute("data-k"));
+    var bs = stage.querySelectorAll("[data-i]");
+    for (var j=0;j<bs.length;j++){
+      bs[j].onclick = (function(i, v){
+        return function(){
+          if (locked) return;
+          nums[i] = (nums[i] + v + 10) % 10;
+          Snd.sfx("tap");
+          draw();
+        };
+      })(+bs[j].getAttribute("data-i"), +bs[j].getAttribute("data-v"));
     }
-  }
-
-  function pick(k){
-    if (locked || built.indexOf(k) >= 0) return;
-    if (ORDER[built.length] !== k){
-      fail(T("顺序不对——熊得先把窗缝扒开，才够得到锁", "Wrong order — wedge the gap before reaching the latch."));
-      retry(function(){ L9(); });
-      return;
-    }
-    built.push(k);
-    Snd.sfx("tap");
-    draw();
-    if (built.length === 3) pass();
   }
 
   draw();
+
+  var b = document.getElementById("btns");
+  b.innerHTML = "";
+  var btn = document.createElement("button");
+  btn.className = "btn primary";
+  btn.textContent = T("顶开铁窗", "Force it open");
+  btn.onclick = function(){
+    if (locked) return;
+    if (nums[0] === ANSWER[0] && nums[1] === ANSWER[1] && nums[2] === ANSWER[2]){ pass(); }
+    else fail(T("锁扣没弹开——组合不对", "The latch holds — wrong combination."));
+  };
+  b.appendChild(btn);
 }
 
-/* ================= 10 屋顶推箱 ================= */
+/* ============ 10 屋顶推箱（有风 + 窄区间） ============ */
 function L10(){
   var stage = document.getElementById("stage");
   var power = 50, done = false;
+  var wind = 5;
 
   stage.innerHTML =
     '<div class="sliderWrap">' +
@@ -888,20 +1025,26 @@ function L10(){
       '<div class="readout" id="ro"></div>' +
       '<div class="hint" id="hint"></div>' +
     "</div>" +
-    '<div class="small">' + T("蜂箱要落在屋顶下方的草地上（落点 45–65）。太轻卡在屋檐，太猛砸到石头。", "The hive must land on the grass below (45–65). Too weak snags the eaves, too hard hits the rocks.") + "</div>";
+    '<div class="small">' + T("落点要在 48–56 之间。今天顺风 +5，实际落点 = 力度 + 风。",
+      "Land between 48 and 56. Tailwind +5 — final spot = force + wind.") + "</div>";
 
   var sl = stage.querySelector("#pw");
   var ro = stage.querySelector("#ro");
   var hh = stage.querySelector("#hint");
 
+  function spot(){ return power + wind; }
+
   function upd(){
-    var ok = (power >= 45 && power <= 65), msg;
-    if (power < 40) msg = T("太轻了，蜂箱卡在屋檐上", "Too weak — it snags on the eaves");
-    else if (power < 45) msg = T("差一点，推不太动", "Almost — barely budges");
-    else if (power <= 65) msg = T("正好落在草地上 ✓", "Lands right on the grass ✓");
-    else if (power <= 75) msg = T("太猛，滑过头了", "Too hard — it slides past");
-    else msg = T("狠狠砸下去，蜂箱和石头都没了", "It smashes down — hive and rocks both gone");
-    ro.innerHTML = T("力度", "Force") + " <b>" + power + "</b>";
+    var s = spot();
+    var ok = (s >= 48 && s <= 56);
+    var msg;
+    if (s < 40) msg = T("太轻，卡在屋檐", "Too weak — snags the eaves");
+    else if (s < 48) msg = T("差一点，滑不到草地", "Close — dies short of the grass");
+    else if (s <= 56) msg = T("正好落在草地上 ✓", "Lands right on the grass ✓");
+    else if (s <= 68) msg = T("滑过头了，滚进沟里", "Slides past into the ditch");
+    else msg = T("砸下去，蜂箱碎了", "Smashes down — the hive breaks");
+    ro.innerHTML = T("力度", "Force") + " <b>" + power + "</b> ｜ " +
+      T("实际落点", "Actual spot") + " <b>" + s + "</b>";
     hh.textContent = msg;
     hh.className = "hint" + (ok ? " ok" : "");
   }
@@ -914,38 +1057,40 @@ function L10(){
   btn.textContent = T("推下去", "Push it down");
   btn.onclick = function(){
     if (done) return;
-    if (power >= 45 && power <= 65){ done = true; pass(); }
-    else if (power < 45) fail(T("推不动，蜂箱还卡在屋檐上", "Won't budge — still stuck on the eaves."));
-    else fail(T("力度太大，蜂箱滚过头了", "Too much force — it rolls past."));
+    var s = spot();
+    if (s >= 48 && s <= 56){ done = true; pass(); }
+    else if (s < 48) fail(T("推得太轻，蜂箱还在屋檐上", "Too weak — still on the eaves."));
+    else fail(T("力度过头了，蜂箱滚进沟里", "Too hard — it rolls into the ditch."));
   };
   b.appendChild(btn);
 
   upd();
 }
 
-/* ================= 11 狗找病箱 ================= */
+/* ============ 11 狗找病箱（9 箱 3 个） ============ */
 function L11(){
   var stage = document.getElementById("stage");
   var boxes = [
-    { bad:false, odor:38 }, { bad:true, odor:84 }, { bad:false, odor:41 },
-    { bad:false, odor:45 }, { bad:true, odor:79 }, { bad:false, odor:36 }
+    { bad:false, odor:42 }, { bad:true, odor:57 }, { bad:false, odor:44 },
+    { bad:false, odor:48 }, { bad:true, odor:59 }, { bad:false, odor:39 },
+    { bad:true, odor:55 }, { bad:false, odor:46 }, { bad:false, odor:41 }
   ];
   var found = [], wrong = 0;
 
   function draw(){
-    var h = '<div class="grid g5" style="grid-template-columns:repeat(3,1fr);max-width:300px">';
+    var h = '<div class="grid g5" style="grid-template-columns:repeat(3,1fr);max-width:310px">';
     for (var i=0;i<boxes.length;i++){
       var b = boxes[i];
       var mark = found.indexOf(i) >= 0;
-      h += '<button class="cell land" data-i="' + i + '" style="height:auto;aspect-ratio:auto;padding:6px 2px;flex-direction:column;gap:2px;' +
+      h += '<button class="cell land" data-i="' + i + '" style="height:auto;aspect-ratio:auto;padding:5px 2px;flex-direction:column;gap:1px;' +
            (mark ? "border-color:#e8b04b;background:#2a2618;" : "") + '">' +
-           Art.hive(32) +
-           '<span style="font-size:11px;color:' + (b.odor >= 70 ? "#ffd27a" : "#93a79b") + '">' +
+           Art.hive(30) +
+           '<span style="font-size:10.5px;color:' + (b.odor >= 55 ? "#ffd27a" : "#93a79b") + '">' +
            T("气味 ", "Odor ") + b.odor + "</span></button>";
     }
     h += "</div>";
-    h += '<div class="small">' + T("狗贴着箱外闻。气味读数明显偏高的就是感染幼虫腐臭病的箱子——找出 2 个（错 2 次失败）。",
-      "The dog sniffs each hive. High odor readings mean foulbrood — find 2 (2 wrong guesses fail).") + "</div>";
+    h += '<div class="small">' + T("找出 3 个感染箱，只要错 1 次工蜂就炸窝。读数差距很小，看仔细。",
+      "Find 3 infected hives — one wrong guess and the colony erupts. The readings are close.") + "</div>";
     stage.innerHTML = h;
     var bs = stage.querySelectorAll("[data-i]");
     for (var j=0;j<bs.length;j++){
@@ -959,30 +1104,29 @@ function L11(){
       found.push(i);
       Snd.sfx("ok");
       draw();
-      if (found.length === 2) pass();
+      if (found.length === 3) pass();
     } else {
       wrong++;
       Snd.sfx("bee");
-      if (wrong >= 2){
-        fail(T("狗喊错了两次，工蜂开始闹了", "Two false alerts — the workers start buzzing."));
-        retry(function(){ L11(); });
-      } else {
-        fail(T("这箱是好的——狗没坐下（" + wrong + "/2）", "This one is clean — the dog stays put (" + wrong + "/2)"));
-      }
+      fail(T("这箱是干净的——狗没坐下", "That hive is clean — the dog stays put."));
+      retry(function(){ L11(); });
     }
   }
 
   draw();
 }
 
-/* ================= 12 电子鼻 ================= */
+/* ============ 12 电子鼻（5 样 2 假） ============ */
 function L12(){
   var stage = document.getElementById("stage");
   var samples = [
-    { k:"a", nm:["样本 A","Sample A"], sugar:"78", pollen:"92", aroma:"86", fake:false },
-    { k:"b", nm:["样本 B","Sample B"], sugar:"81", pollen:"12", aroma:"40", fake:true },
-    { k:"c", nm:["样本 C","Sample C"], sugar:"76", pollen:"89", aroma:"83", fake:false }
+    { k:"a", nm:["样本 A","Sample A"], sugar:"78", pollen:"92", aroma:"86", water:"17", fake:false },
+    { k:"b", nm:["样本 B","Sample B"], sugar:"81", pollen:"11", aroma:"38", water:"24", fake:true },
+    { k:"c", nm:["样本 C","Sample C"], sugar:"76", pollen:"89", aroma:"83", water:"18", fake:false },
+    { k:"d", nm:["样本 D","Sample D"], sugar:"83", pollen:"14", aroma:"41", water:"26", fake:true },
+    { k:"e", nm:["样本 E","Sample E"], sugar:"74", pollen:"90", aroma:"88", water:"16", fake:false }
   ];
+  var picked = [];
   var done = false;
 
   function draw(){
@@ -990,16 +1134,16 @@ function L12(){
     for (var i=0;i<samples.length;i++){
       var s = samples[i];
       h += '<div class="layer" style="cursor:default">' +
-             '<span class="ic">' + Art.sensor(26) + "</span>" +
+             '<span class="ic">' + Art.sensor(24) + "</span>" +
              '<span class="nm">' + (LANG === "en" ? s.nm[1] : s.nm[0]) + "</span>" +
-             '<span class="d">' + T("糖度 " + s.sugar + " ｜ 花粉 " + s.pollen + " ｜ 香气复杂度 " + s.aroma,
-               "Sugar " + s.sugar + " ｜ Pollen " + s.pollen + " ｜ Aroma " + s.aroma) + "</span>" +
-             '<span class="pips"></span></div>';
+             '<span class="d">' + T("糖 " + s.sugar + " · 花粉 " + s.pollen + " · 香气 " + s.aroma + " · 水 " + s.water,
+               "Sug " + s.sugar + " · Pol " + s.pollen + " · Aro " + s.aroma + " · H2O " + s.water) + "</span>" +
+             '<span class="pips">' + (picked.indexOf(s.k) >= 0 ? "●" : "") + "</span></div>";
     }
     h += "</div>";
-    h += '<div class="small">' + T("掺糖浆的假蜂蜜：花粉特征弱、香气层次单薄。挑出那一个假货。",
-      "Syrup-cut fakes show weak pollen and thin aroma. Pick the fake.") + "</div>";
-    h += '<div class="bowls" style="margin-top:12px">';
+    h += '<div class="small">' + T("掺糖浆的假货：花粉低、香气薄、水分高。挑出 2 个，选错一次重来。",
+      "Syrup-cut fakes: low pollen, thin aroma, high water. Pick 2 — one mistake resets.") + "</div>";
+    h += '<div class="bowls" style="grid-template-columns:repeat(3,1fr);margin-top:10px">';
     for (var j=0;j<samples.length;j++){
       h += '<button class="bowl" data-k="' + samples[j].k + '"><span class="nm">' +
            (LANG === "en" ? samples[j].nm[1] : samples[j].nm[0]) + "</span></button>";
@@ -1015,9 +1159,17 @@ function L12(){
   function pick(k){
     var s = null;
     for (var i=0;i<samples.length;i++) if (samples[i].k === k) s = samples[i];
-    if (!s) return;
-    if (s.fake){ done = true; pass(); }
-    else fail(T("这是真蜜——花粉和香气都撑得住", "That one is real — pollen and aroma hold up."));
+    if (!s || picked.indexOf(k) >= 0) return;
+    if (s.fake){
+      picked.push(k);
+      Snd.sfx("ok");
+      draw();
+      if (picked.length === 2){ done = true; pass(); }
+    } else {
+      Snd.sfx("bee");
+      fail(T("这是真蜜——花粉撑得住", "That one is real — pollen holds up."));
+      retry(function(){ L12(); });
+    }
   }
 
   draw();
@@ -1025,59 +1177,59 @@ function L12(){
 
 /* ================= 关卡表 ================= */
 var LEVELS = [
-  { t:["物理防御 · 推石", "Physical Defense · Rock"],
-    s:["蜂箱上压着巨石。熊没有硬推——它在打量从哪一侧使力。", "A boulder sits on the hive. The bear doesn't shove — it studies which side to push."],
-    real:["视频里熊一掌就把压着蜂箱的巨石掀开，像拨开幕布。塞德夫堆过石头当物理防御，失败。", "On camera the bear flips the boulder off the hive like pushing aside a curtain. Sedef stacked rocks as a barrier — it failed."],
+  { t:["推石","Rock Push"], goal:["步数 ≤ 20","20 steps"],
+    s:["蜂箱上压着巨石。熊没有硬推——它在打量从哪一侧使力。", "A boulder sits on the hive. The bear doesn't shove — it studies the angle."],
+    real:["视频里熊一掌就把压着蜂箱的巨石掀开，像拨开幕布。塞德夫堆过石头当防御，失败。", "On camera the bear flips the boulder off like pushing aside a curtain. Sedef stacked rocks as a barrier — it failed."],
     init:L1, gal:"rock" },
-  { t:["诱饵 · 直线与弯路", "Decoy · Straight or Around"],
-    s:["塞德夫在蜂箱旁摆满苹果、柿子和面包，想引开注意力。熊要不要绕路？", "Sedef lays out apples, persimmons and bread to distract it. Take the bait, or go around?"],
-    real:["熊完全无视地上的苹果和面包，直奔铁皮窗下的蜂箱。", "The bear ignores the apples and bread entirely and heads straight for the hive under the metal window."],
+  { t:["巡逻 · 手电筒","Patrol · Flashlight"], goal:["步数 ≤ 18","18 steps"],
+    s:["塞德夫开始值夜。守卫拿着手电筒在蜂场里来回走。", "Sedef starts night shifts. A guard sweeps the yard with a flashlight."],
+    real:["塞德夫在蜂场周围架起夜间监视器，才发现来的不是一头熊，是一家五口。", "Sedef set up night cameras and found it wasn't one bear — it was a family of five."],
     init:L2, gal:"bait" },
-  { t:["钢笼 · 挖下面", "Steel Cage · Dig Under"],
-    s:["钢制防护笼焊死了，混凝土加固了底部。熊蹲下来看笼子的边缘。", "The cage is welded shut and the base reinforced with concrete. The bear crouches to study the edge."],
-    real:["熊推不倒铁笼之后，用爪子挖笼子下方的泥土、破坏加固混凝土，钻进去吃蜜。", "When it can't topple the cage, the bear claws the soil beneath it, breaks the concrete and slips inside."],
+  { t:["挖地道","Dig Under"], goal:["4 格连续 · 体力 2","4 tiles · 2 tries"],
+    s:["钢制防护笼焊死了，混凝土加固了底部。熊蹲下来看笼子的边缘。", "The cage is welded shut, the base reinforced with concrete. The bear studies the edge."],
+    real:["熊推不倒铁笼，就挖笼子下方的泥土、破坏混凝土，钻进去吃蜜。", "When it can't topple the cage, the bear claws the soil beneath, breaks the concrete and slips inside."],
     init:L3, gal:"gully" },
-  { t:["屋顶 · 借树", "Rooftop · Borrow a Tree"],
-    s:["蜂箱搬到了货柜屋屋顶。旁边有棵树，树枝该搭在哪里？", "The hives now sit on a container roof. There's a tree nearby — where should the branch land?"],
-    real:["熊利用附近的树爬上货柜屋屋顶，把蜂箱一个个推到地面。", "The bear uses the nearby tree to climb onto the roof and shoves the hives down one by one."],
+  { t:["借树 · 有风","Borrow a Tree · Wind"], goal:["一次搭上","One shot"],
+    s:["蜂箱搬到了货柜屋屋顶。今天有风，树枝会偏。", "The hives sit on a container roof. There's wind today — the branch will drift."],
+    real:["熊利用附近的树爬上货柜屋屋顶，把蜂箱一个个推到地面。", "The bear uses the nearby tree to climb onto the roof and shoves the hives down."],
     init:L4, gal:"tree" },
-  { t:["蜜蜂 · 先挡脸", "Bees · Guard Your Face"],
+  { t:["避蜂 · 12 波","Swarm · 12 Waves"], goal:["错 ≤ 2","Max 2 misses"],
     s:["蜂群扑上来了。厚毛皮能挡住大半，脸和耳朵不行。", "The swarm is on you. Thick fur takes most of it — your face and ears don't."],
     real:["熊用厚重毛皮挡下大部分蜇刺，只护住脸和耳朵，抢到蜂巢片就快速离开。", "The bear's fur absorbs most stings; it guards its face and ears, grabs a comb and leaves fast."],
     init:L5, gal:"bee" },
-  { t:["蜂巢 · 先吃哪层", "Comb · Which Layer First"],
-    s:["蜂巢纸里有幼虫、蜂蛹和蜂蜜。熊第一口咬哪里？", "The comb holds larvae, pupae and honey. Where does the bear bite first?"],
-    real:["研究发现熊先吃幼虫和蜂蛹——蛋白质和脂肪才是主菜，蜂蜜只是补热量的甜点。", "Research says the bear eats larvae and pupae first — protein and fat are the main course; honey is dessert."],
+  { t:["蜂巢 · 5 层","Comb · 5 Layers"], goal:["顺序 3 层","3 layers in order"],
+    s:["蜂巢纸里有幼虫、蜂蛹、蜡封和蜂蜜。蜡封是空的。", "The comb holds larvae, pupae, a wax cap and honey. The wax cap is empty."],
+    real:["研究发现熊先吃幼虫和蜂蛹——蛋白质和脂肪才是主菜，蜂蜜只是甜点。", "Research says the bear eats larvae and pupae first — protein and fat are the main course; honey is dessert."],
     init:L6, gal:"larva" },
-  { t:["盲测 · 四碗", "Blind Taste · Four Bowls"],
-    s:["塞德夫摆出四碗甜食，想知道这群小偷到底多会吃。", "Sedef sets out four bowls of sweets to see how good these thieves really are."],
-    real:["熊第一口永远是安泽尔蜜（最贵的那碗），接着百花蜜、栗树蜜；酸樱桃果酱连碰都不碰。", "First bite is always Anzer honey — the priciest bowl — then wildflower, then chestnut. The sour-cherry jam is never touched."],
+  { t:["盲测 · 两轮","Blind Taste · Two Rounds"], goal:["两轮都对","Both rounds"],
+    s:["塞德夫摆出四碗甜食。第二轮他把碗换了位置，还遮了标签。", "Sedef sets out four bowls. In round two he shuffles them and hides the labels."],
+    real:["熊第一口永远是安泽尔蜜（最贵的），接着百花蜜、栗树蜜；酸樱桃果酱连碰都不碰。换位置也一样。", "First bite is always Anzer — the priciest — then wildflower, then chestnut. The jam is never touched. Shuffling changes nothing."],
     init:L7, gal:"anz" },
-  { t:["盲测 · 面包", "Blind Taste · Bread"],
-    s:["顶级蜂蜜太贵了，塞德夫换上面包——但熊的嘴还是那么刁。", "Top honey is too pricey, so Sedef switches to bread — the bear's palate stays picky."],
-    real:["全麦麸皮面包第一，天然酸种第二，市场一般面包最后。", "Whole-wheat bran first, natural sourdough second, cheap market bread last."],
+  { t:["盲测 · 五种面包","Blind Taste · Five Breads"], goal:["排对 5 种","Rank 5"],
+    s:["顶级蜂蜜太贵了，塞德夫换上面包——熊的嘴还是那么刁。", "Top honey is too pricey, so Sedef switches to bread — the bear stays picky."],
+    real:["全麦麸皮第一，酸种第二，玉米面包第三，白面包和工厂面包垫底。", "Whole-wheat bran first, sourdough second, corn bread third; white and factory loaves last."],
     init:L8, gal:"bread" },
-  { t:["撬窗 · 顺序", "Pry the Window · Order"],
-    s:["铁皮屋的窗。熊试过用爪子撬，但门锁扣得很死。", "The metal window. The bear has tried prying it — the latch holds."],
+  { t:["撬窗 · 密码锁","Pry the Window · Lock"], goal:["推出三位数","Solve 3 digits"],
+    s:["铁皮屋的窗，锁扣是三位数的。熊要算，不是硬撬。", "The metal window has a three-digit latch. The bear has to think, not force."],
     real:["熊试图用爪子撬开铁皮窗和门锁，直到塞德夫拿着手电筒冲出来才退走。", "The bear tried to pry open the metal window and latch, retreating only when Sedef charged out with a flashlight."],
     init:L9, gal:"window" },
-  { t:["屋顶 · 推下去", "Roof · Push It Down"],
-    s:["蜂箱在屋顶上。熊要把它推下去，又不能砸坏。", "A hive on the roof. Push it down without smashing it."],
-    real:["熊把屋顶上的蜂箱一个个推到地面，照样洗劫一空。", "The bear shoved the rooftop hives to the ground one by one and cleaned them out anyway."],
+  { t:["推下去 · 顺风","Push Down · Tailwind"], goal:["落点 48–56","Land 48–56"],
+    s:["蜂箱在屋顶上。今天顺风，推轻了到不了，推重了滚进沟。", "A hive on the roof. Tailwind today — too weak falls short, too hard rolls into the ditch."],
+    real:["熊把屋顶上的蜂箱一个个推到地面，照样洗劫一空。", "The bear shoved the rooftop hives down one by one and cleaned them out anyway."],
     init:L10, gal:"push" },
-  { t:["对照 · 狗试吃员", "Control · Detection Dog"],
-    s:["马里兰州的农业部用狗检测蜂箱病害，45 分钟查 100 箱。", "Maryland's agriculture department uses dogs to screen hives — 100 in 45 minutes."],
-    real:["狗贴着蜂箱外闻就能判断幼虫腐臭病，一发现就坐下；人类检查员一天只能查 45 箱。", "The dog smells foulbrood through the hive wall and sits when it finds it. A human inspector covers 45 hives a day."],
+  { t:["狗找病箱","Detection Dog"], goal:["9 箱找 3 个","3 of 9"],
+    s:["马里兰州的农业部用狗检测蜂箱病害，45 分钟查 100 箱。", "Maryland's agriculture department screens hives with dogs — 100 in 45 minutes."],
+    real:["狗贴着蜂箱外闻就能判断幼虫腐臭病，一发现就坐下；人类检查员一天只能查 45 箱。", "The dog smells foulbrood through the wall and sits. A human inspector covers 45 hives a day."],
     init:L11, gal:"dog" },
-  { t:["对照 · 电子鼻", "Control · Electronic Nose"],
+  { t:["电子鼻 · 挑假货","E-Nose · Find Fakes"], goal:["5 选 2","2 of 5"],
     s:["人类仿造生物的鼻子，用传感器分辨蜂蜜真假。", "Humans copy the animal nose with sensors to tell real honey from fake."],
-    real:["电子鼻靠一组传感器加电脑分析，能分辨花种、抓出掺糖浆的假蜂蜜。", "An electronic nose uses a sensor array plus analysis to identify flower source and catch syrup-cut fakes."],
+    real:["电子鼻靠一组传感器加电脑分析，能分辨花种、抓出掺糖浆的假蜂蜜。", "An electronic nose uses a sensor array to identify flower source and catch syrup-cut fakes."],
     init:L12, gal:"nose" }
 ];
 
 var GALLERY = [
   { k:"rock",   nm:["巨石","Boulder"],     art:"rock" },
-  { k:"bait",   nm:["诱饵","Decoy"],       art:"leaf" },
+  { k:"bait",   nm:["守卫","Guard"],       art:"guard" },
   { k:"gully",  nm:["铁笼","Cage"],        art:"lock" },
   { k:"tree",   nm:["屋顶","Roof"],        art:"tree" },
   { k:"bee",    nm:["蜂群","Swarm"],       art:"bee" },
@@ -1110,7 +1262,7 @@ function ending(){
   for (var j=0;j<GALLERY.length;j++){
     var g = GALLERY[j];
     var got = Save.d.gallery.indexOf(g.k) >= 0;
-    gal += '<div class="gcard' + (got ? " on" : "") + '">' + Art[g.art](26) +
+    gal += '<div class="gcard' + (got ? " on" : "") + '">' + Art[g.art](24) +
            "<div>" + (got ? (LANG === "en" ? g.nm[1] : g.nm[0]) : "？？？") + "</div></div>";
   }
 
@@ -1152,12 +1304,12 @@ function intro(){
     : "";
   app.innerHTML = topHTML() +
     '<div class="card hero">' +
-      '<div class="logo">' + Art.bear(104) + "</div>" +
+      '<div class="logo">' + Art.bear(118) + "</div>" +
       "<h1>" + T("熊的试吃员之路", "Bear Taster") + "</h1>" +
       "<p>" + T("2015 年，土耳其特拉布宗的一座蜂场。<br>一头熊带着四个家人，和蜂农塞德夫打了几年仗。",
-        "2015, a bee farm in Trabzon, Turkey.<br>One bear and four family members against farmer Sedef — a war that lasted years.") + "</p>" +
-      '<p class="quote">' + T("推石头、绕过诱饵、挖铁笼、借树爬屋顶、顶着蜂群抢蜂巢——<br>最后一关，是让它们当试吃员。",
-        "Rocks, decoys, a steel cage, a rooftop, a swarm —<br>and finally, a seat at the tasting table.") + "</p>" +
+        "2015, a bee farm in Trabzon, Turkey.<br>One bear and four family members against farmer Sedef.") + "</p>" +
+      '<p class="quote">' + T("推石头、躲手电筒、挖铁笼、借树爬屋顶、顶着蜂群抢蜂巢——<br>最后一关，是让它们当试吃员。",
+        "Rocks, flashlights, a steel cage, a rooftop, a swarm —<br>and finally, a seat at the tasting table.") + "</p>" +
       '<div class="badgeRow">' +
         '<span class="mini">' + Art.hive(18) + T("12 关", "12 levels") + "</span>" +
         '<span class="mini">' + Art.medal(18) + T("S/A/B 评级", "S·A·B ranks") + "</span>" +
@@ -1166,7 +1318,7 @@ function intro(){
       '<div class="btns" style="justify-content:center;margin-top:18px">' +
         '<button class="btn primary" id="start">' + T("开始", "Start") + "</button>" + cont +
       "</div>" +
-      '<div class="foot">' + T("每一关都来自视频里的真实情节 · 进度自动保存", "Every level comes from a real event in the video · Progress saves automatically") + "</div>" +
+      '<div class="foot">' + T("每一关都来自视频里的真实情节 · 进度自动保存", "Every level comes from a real event in the video") + "</div>" +
     "</div>";
 
   bindTop();
@@ -1183,7 +1335,7 @@ function intro(){
 
 /* ================= 启动 ================= */
 Save.load();
-document.documentElement.lang = LANG === "en" ? "en" : "zh-CN";
+document.documentElement.lang = LANG === "en" ? "en" : "zh";
 intro();
 document.addEventListener("touchstart", function once(){
   Snd.init();
