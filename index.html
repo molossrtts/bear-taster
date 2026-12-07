@@ -15,40 +15,39 @@ html,body{margin:0;padding:0}
 body{
   background:radial-gradient(1100px 520px at 50% -8%, #1d2d24 0%, var(--bg) 62%);
   color:var(--txt);
-  font:15px/1.62 "PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  font:15px/1.6 "PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
   min-height:100vh;display:flex;justify-content:center;
   padding:14px 12px calc(20px + env(safe-area-inset-bottom));
-  user-select:none;-webkit-user-select:none;
+  user-select:none;-webkit-user-select:none;overflow-x:hidden;
 }
 #app{width:100%;max-width:600px}
 .top{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px;min-height:26px;gap:8px}
-.hud{display:flex;gap:4px;flex-wrap:wrap}
-.hud i{width:12px;height:4px;border-radius:2px;background:#22302a;display:block;transition:.3s}
-.hud i.on{background:var(--amber)}
-.hud i.cur{background:var(--green);box-shadow:0 0 8px var(--green)}
 .tools{display:flex;gap:6px;flex-shrink:0}
 .tool{background:none;border:1px solid var(--line);color:var(--dim);border-radius:8px;font-size:12px;padding:3px 8px;cursor:pointer;font-family:inherit}
 .tool:active{background:#22302a}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 16px 16px;box-shadow:0 12px 34px rgba(0,0,0,.35)}
-.kicker{font-size:12px;color:var(--dim);letter-spacing:.08em;display:flex;justify-content:space-between;align-items:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 15px 15px;box-shadow:0 12px 34px rgba(0,0,0,.35);position:relative}
+.card.shake{animation:shake .34s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.kicker{font-size:12px;color:var(--dim);letter-spacing:.06em;display:flex;justify-content:space-between;align-items:center}
 .goalTag{font-size:11px;color:var(--amber2);background:rgba(232,176,75,.1);border-radius:6px;padding:1px 7px}
-h2{margin:4px 0 8px;font-size:19px;color:var(--amber2);line-height:1.35}
-.story{color:var(--dim);margin:0 0 12px;font-size:13.5px}
-.stage{min-height:180px}
-.msg{margin-top:12px;font-size:14px}
+h2{margin:4px 0 6px;font-size:19px;color:var(--amber2);line-height:1.3}
+.story{color:var(--dim);margin:0 0 10px;font-size:13px}
+.stage{min-height:170px;position:relative}
+.msg{margin-top:10px;font-size:14px;min-height:22px}
 .msg.ok b{color:#8fd08f;font-size:15px}
 .msg.bad b{color:#ff8f7a;font-size:14px}
-.real{display:block;margin-top:10px;padding:10px 12px;background:rgba(232,176,75,.07);border-left:2px solid var(--amber);border-radius:0 8px 8px 0;color:#c9b895;font-size:12.5px;line-height:1.75}
-.btns{margin-top:14px;display:flex;gap:9px;justify-content:flex-end;flex-wrap:wrap}
+.real{display:block;margin-top:8px;padding:9px 11px;background:rgba(232,176,75,.07);border-left:2px solid var(--amber);border-radius:0 8px 8px 0;color:#c9b895;font-size:12px;line-height:1.7}
+.btns{margin-top:12px;display:flex;gap:9px;justify-content:flex-end;flex-wrap:wrap}
 .btn{background:#22302a;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:10px 16px;font-size:14px;cursor:pointer;font-family:inherit}
 .btn:active{transform:translateY(1px)}
 .btn.primary{background:linear-gradient(180deg,#f2c366,#d99a2e);color:#241806;border:none;font-weight:700}
-.small{font-size:12.5px;color:var(--dim);margin-top:10px;text-align:center;line-height:1.6}
+.small{font-size:12.5px;color:var(--dim);margin-top:8px;text-align:center;line-height:1.55}
 .bar{height:6px;background:#22302a;border-radius:3px;overflow:hidden;margin:8px auto 0;max-width:280px}
 .bar i{display:block;height:100%;background:var(--amber);transition:width .2s}
 .grid{display:grid;gap:4px;max-width:330px;margin:0 auto}
 .g6{grid-template-columns:repeat(6,1fr)}
 .g5{grid-template-columns:repeat(5,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
 .cell{aspect-ratio:1;background:var(--card2);border:1px solid #22302a;border-radius:7px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:0}
 .cell.wall{background:#0a100c;border-color:#0a100c}
 .cell.land{background:#18251d}
@@ -56,28 +55,27 @@ h2{margin:4px 0 8px;font-size:19px;color:var(--amber2);line-height:1.35}
 .goal{position:absolute;width:44%;height:44%;border:2px dashed #4b6b57;border-radius:50%}
 .bearBob{animation:bob 1.5s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6%)}}
-.pad{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:14px}
+.pad{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:12px}
 .pad .row{display:flex;gap:6px}
-.pad button{width:56px;height:46px;font-size:18px;background:#22302a;color:var(--txt);border:1px solid var(--line);border-radius:9px;cursor:pointer;font-family:inherit}
-.pad button:active{background:#2d4036}
-.row12{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
-.mat{background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:7px 2px;color:var(--txt);cursor:pointer;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:1px}
+.pad button{width:58px;height:48px;font-size:19px;background:#22302a;color:var(--txt);border:1px solid var(--line);border-radius:9px;cursor:pointer;font-family:inherit}
+.pad button:active{background:#2d4036;transform:scale(.95)}
+.row8{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.mat{background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:9px 3px;color:var(--txt);cursor:pointer;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:2px}
 .mat.sel{background:#33422f;border-color:var(--amber);box-shadow:0 0 0 1px var(--amber) inset}
-.mat .ic{font-size:16px}
-.mat .nm{font-size:9px;color:var(--dim);text-align:center;line-height:1.1}
+.mat .ic{font-size:19px}
+.mat .nm{font-size:10.5px;color:var(--dim);text-align:center}
 .mat.sel .nm{color:var(--amber2)}
 .sliderWrap{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:14px 12px}
-input[type=range]{width:100%;accent-color:var(--amber);height:28px}
+input[type=range]{width:100%;accent-color:var(--amber);height:30px}
 .readout{font-size:13px;color:var(--dim);margin-top:4px;text-align:center}
 .readout b{color:var(--amber2)}
 .hint{font-size:13px;color:var(--dim);text-align:center;margin-top:6px;min-height:20px}
 .hint.ok{color:#8fd08f}
-.waveBox{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:16px 10px;text-align:center;position:relative}
-.waveArrow{height:62px;display:flex;align-items:center;justify-content:center;font-size:40px}
-.combo{position:absolute;top:6px;right:10px;font-size:11px;color:var(--amber2)}
+.waveBox{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:18px 10px;text-align:center}
+.waveArrow{height:64px;display:flex;align-items:center;justify-content:center;font-size:40px}
 .sub{font-size:12.5px;color:var(--dim);margin-top:4px}
 .layers{display:flex;flex-direction:column;gap:7px}
-.layer{display:grid;grid-template-columns:32px 1fr auto;grid-template-areas:"ic nm pips" "ic d pips";align-items:center;gap:0 10px;text-align:left;background:var(--card2);border:1px solid var(--line);border-radius:11px;padding:8px 11px;color:var(--txt);cursor:pointer;font-family:inherit}
+.layer{display:grid;grid-template-columns:32px 1fr auto;grid-template-areas:"ic nm pips" "ic d pips";align-items:center;gap:0 10px;text-align:left;background:var(--card2);border:1px solid var(--line);border-radius:11px;padding:9px 11px;color:var(--txt);cursor:pointer;font-family:inherit}
 .layer .ic{grid-area:ic}
 .layer .ic svg{width:26px;height:26px}
 .layer .nm{grid-area:nm;font-size:13.5px;font-weight:600}
@@ -90,32 +88,30 @@ input[type=range]{width:100%;accent-color:var(--amber);height:28px}
 .bowl.picked{border-color:var(--amber);background:#2a2618}
 .bowl.picked .rank{background:var(--amber);color:#241806;font-weight:700}
 .bowl .nm{display:block;font-size:13px;font-weight:600;margin:1px 0}
-.bowl .sub{display:block;font-size:10.5px;color:var(--dim);line-height:1.45}
-.bowl .pic{display:block;height:32px}
-.dial{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:320px;margin:0 auto}
-.dialBox{background:var(--card2);border:1px solid var(--line);border-radius:11px;padding:8px 4px;text-align:center}
-.dialBox .num{font-size:30px;font-weight:800;color:var(--amber2);line-height:1.15}
-.dialBox .btns2{display:flex;gap:3px;justify-content:center;margin-top:2px}
-.dialBox button{width:30px;height:26px;border-radius:6px;border:1px solid var(--line);background:#22302a;color:var(--txt);font-size:14px;cursor:pointer;font-family:inherit;line-height:1}
-.clues{font-size:12.5px;color:#c9b895;line-height:1.85;margin:10px auto 0;max-width:330px}
-.clues b{color:var(--amber2)}
+.bowl .sub{display:block;font-size:10.5px;color:var(--dim);line-height:1.4}
+.bowl .pic{display:block;height:30px}
 .center{text-align:center}
 .medal svg{width:78px;height:78px;animation:pop .6s ease-out}
 @keyframes pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
-.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:14px}
-.gcard{background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:6px 2px;text-align:center;font-size:9.5px;color:var(--dim);line-height:1.3}
-.gcard.on{border-color:var(--amber);color:var(--amber2);background:#2a2618}
-.gcard svg{width:24px;height:24px;display:block;margin:0 auto 2px;opacity:.3}
-.gcard.on svg{opacity:1}
-.foot{margin-top:14px;text-align:center;font-size:11px;color:#5d6f64}
-.hero{text-align:center;padding:6px 4px 2px}
-.logo{width:118px;height:118px;display:block;margin:0 auto 2px;filter:drop-shadow(0 10px 22px rgba(0,0,0,.5));animation:bob 2.4s ease-in-out infinite}
-.hero h1{font-size:23px;margin:2px 0 6px;color:var(--amber2)}
-.hero p{color:var(--dim);font-size:13px;margin:0 0 4px}
-.hero .quote{color:#c9b895;font-size:12px;margin:12px 0 0;line-height:1.8}
-.badgeRow{display:flex;gap:8px;justify-content:center;margin-top:15px;flex-wrap:wrap}
-.mini{display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--dim)}
-.mini svg{width:18px;height:18px}
+.foot{margin-top:12px;text-align:center;font-size:11px;color:#5d6f64}
+/* 粒子 */
+.particle{position:fixed;width:8px;height:8px;border-radius:50%;pointer-events:none;z-index:999;animation:burst .9s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes burst{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(.15);opacity:0}}
+/* 地图 */
+.mapWrap{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#0b120e}
+.mapWrap svg{display:block;width:100%;height:auto}
+.node{position:absolute;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;border:2px solid #2a3a31;background:#141d18;color:var(--dim);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;cursor:pointer;font-family:inherit;transition:.2s;z-index:2}
+.node.open{border-color:var(--green);color:var(--green);box-shadow:0 0 10px rgba(127,174,131,.35)}
+.node.done{border-color:var(--amber);background:#2a2618;color:var(--amber2)}
+.node.locked{opacity:.35;cursor:default}
+.node.gold{background:linear-gradient(180deg,#ffd27a,#d99a2e);border-color:#ffd27a;color:#241806}
+.node .dot{position:absolute;right:-2px;bottom:-2px;width:12px;height:12px;border-radius:50%;background:#5d6f64;border:2px solid #0b120e}
+.node.done .dot{background:var(--amber)}
+.node.gold .dot{background:#fff2c4}
+.legend{display:flex;gap:12px;justify-content:center;margin-top:10px;flex-wrap:wrap;font-size:11px;color:var(--dim)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:middle}
+.toast{position:fixed;left:50%;top:18%;transform:translateX(-50%);background:#241806;color:#ffd27a;border:1px solid var(--amber);padding:8px 16px;border-radius:10px;font-size:13px;z-index:1000;animation:toastUp 1.6s ease-out forwards;pointer-events:none}
+@keyframes toastUp{0%{opacity:0;transform:translate(-50%,10px)}15%{opacity:1;transform:translate(-50%,0)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-10px)}}
 </style>
 </head>
 <body>
@@ -127,10 +123,10 @@ input[type=range]{width:100%;accent-color:var(--amber);height:28px}
 var LANG = (navigator.language || "").toLowerCase().indexOf("zh") === 0 ? "zh" : "en";
 function T(zh, en){ return LANG === "en" ? en : zh; }
 
-/* ================= 存档 ================= */
+/* ================= 存档（按小节） ================= */
 var Save = {
-  KEY: "bear-taster-v4",
-  d: { unlocked: 1, ranks: {}, mute: false, gallery: [], lang: LANG },
+  KEY: "bear-taster-v5",
+  d: { unlocked: 1, ranks: {}, mute: false, gallery: [], lang: LANG, seen: {} },
   load: function(){
     try{
       var raw = localStorage.getItem(this.KEY);
@@ -140,6 +136,7 @@ var Save = {
           this.d.unlocked = o.unlocked || 1;
           this.d.ranks = o.ranks || {};
           this.d.gallery = o.gallery || [];
+          this.d.seen = o.seen || {};
           this.d.mute = !!o.mute;
           if (o.lang === "zh" || o.lang === "en") this.d.lang = o.lang;
         }
@@ -152,12 +149,14 @@ var Save = {
     try{ localStorage.setItem(this.KEY, JSON.stringify(this.d)); }catch(e){}
   },
   reset: function(){
-    this.d = { unlocked: 1, ranks: {}, mute: this.d.mute, gallery: [], lang: LANG };
+    this.d = { unlocked: 1, ranks: {}, mute: this.d.mute, gallery: [], lang: LANG, seen: {} };
     this.save();
-  }
+  },
+  /* 小节 key：L12A */
+  key: function(i, s){ return "L" + (i+1) + (s || "A"); }
 };
 
-/* ================= 音频（ADSR 多层合成） ================= */
+/* ================= 音频 ================= */
 var Snd = {
   ctx: null, bgmTimer: null, step: 0, master: null,
   init: function(){
@@ -173,7 +172,7 @@ var Snd = {
     if (this.ctx && this.ctx.state === "suspended") this.ctx.resume();
     return this.ctx;
   },
-  env: function(freq, dur, type, vol, delay, att, rel){
+  env: function(freq, dur, type, vol, delay, att){
     if (Save.d.mute) return;
     var ctx = this.init();
     if (!ctx) return;
@@ -210,34 +209,27 @@ var Snd = {
   },
   sfx: function(name){
     if (name === "tap"){ this.env(720, 0.06, "sine", 0.05, 0, 0.002); }
-    else if (name === "ok"){
-      this.env(587, 0.09, "triangle", 0.09, 0);
-      this.env(880, 0.12, "triangle", 0.08, 0.06);
-    }
-    else if (name === "pick"){ this.env(1046, 0.05, "square", 0.03, 0); this.env(1568, 0.07, "sine", 0.04, 0.04); }
-    else if (name === "bad"){
-      this.env(220, 0.18, "sawtooth", 0.07, 0);
-      this.env(165, 0.22, "sawtooth", 0.06, 0.07);
-      this.noise(0.12, 0.03, 500);
-    }
+    else if (name === "ok"){ this.env(587,0.09,"triangle",0.09,0); this.env(880,0.12,"triangle",0.08,0.06); }
+    else if (name === "pick"){ this.env(1046,0.05,"square",0.03,0); this.env(1568,0.07,"sine",0.04,0.04); }
+    else if (name === "bad"){ this.env(220,0.16,"sawtooth",0.07,0); this.env(165,0.2,"sawtooth",0.06,0.06); this.noise(0.1,0.03,500); }
     else if (name === "pass"){
-      this.env(523, 0.12, "triangle", 0.1, 0);
-      this.env(659, 0.12, "triangle", 0.1, 0.1);
-      this.env(784, 0.12, "triangle", 0.1, 0.2);
-      this.chord([523, 659, 784, 1047], 0.5, 0.08, 0.3);
+      this.env(523,0.11,"triangle",0.1,0); this.env(659,0.11,"triangle",0.1,0.09);
+      this.env(784,0.11,"triangle",0.1,0.18); this.env(1047,0.24,"triangle",0.1,0.27);
     }
-    else if (name === "bee"){ this.noise(0.2, 0.05, 1900); this.env(180, 0.14, "sawtooth", 0.04, 0.02); }
+    else if (name === "gold"){
+      this.chord([523,659,784,1047,1319], 0.7, 0.075, 0.05);
+      this.env(1568, 0.5, "sine", 0.06, 0.4);
+    }
+    else if (name === "bee"){ this.noise(0.18, 0.05, 1900); this.env(180,0.13,"sawtooth",0.04,0.02); }
+    else if (name === "step"){ this.env(180,0.07,"sine",0.05,0); }
     else if (name === "cert"){
-      var seq = [392, 523, 659, 784, 1047];
-      for (var i=0;i<seq.length;i++) this.env(seq[i], 0.28, "triangle", 0.09, i * 0.13);
-      this.chord([523, 659, 784, 1047], 0.9, 0.07, 0.7);
+      var seq = [392,523,659,784,1047];
+      for (var i=0;i<seq.length;i++) this.env(seq[i], 0.28, "triangle", 0.09, i*0.13);
+      this.chord([523,659,784,1047], 0.9, 0.07, 0.7);
     }
-    else if (name === "step"){ this.env(180, 0.08, "sine", 0.05, 0); }
+    else if (name === "map"){ this.env(440,0.12,"sine",0.06,0); this.env(660,0.16,"sine",0.05,0.1); }
   },
-  BGM: [
-    [0,4,7], [ -5,0,4 ], [ -3,2,5 ], [ -7,-2,2 ],
-    [0,4,7], [ -5,0,4 ], [ -3,2,5 ], [ -7,-2,2 ]
-  ],
+  BGM: [[0,4,7],[-5,0,4],[-3,2,5],[-7,-2,2],[0,4,7],[-5,0,4],[-3,2,5],[-7,-2,2]],
   startBGM: function(){
     var self = this;
     if (this.bgmTimer) return;
@@ -247,48 +239,35 @@ var Snd = {
       var ch = self.BGM[self.step % self.BGM.length];
       self.step++;
       var base = 196;
-      for (var i=0;i<ch.length;i++){
-        self.env(base * Math.pow(2, ch[i] / 12), 0.85, "triangle", 0.022, i * 0.02, 0.05);
-      }
+      for (var i=0;i<ch.length;i++) self.env(base * Math.pow(2, ch[i]/12), 0.85, "triangle", 0.022, i*0.02, 0.05);
       if (self.step % 2 === 1) self.noise(0.05, 0.012, 3200);
     }, 720);
   },
   stopBGM: function(){ if (this.bgmTimer){ clearInterval(this.bgmTimer); this.bgmTimer = null; } }
 };
 
-/* ================= 图形（Q 版） ================= */
+/* ================= 图形 ================= */
 var Art = {
   w: function(inner, size){
-    return '<svg viewBox="0 0 100 100" width="' + (size||40) + '" height="' + (size||40) + '" xmlns="http://www.w3.org/2000/svg">' + inner + "</svg>";
+    return '<svg viewBox="0 0 100 100" width="'+(size||40)+'" height="'+(size||40)+'" xmlns="http://www.w3.org/2000/svg">'+inner+"</svg>";
   },
   bear: function(size, anim){
     var cls = anim ? ' class="bearBob"' : "";
-    return '<svg' + cls + ' viewBox="0 0 100 100" width="' + size + '" height="' + size + '" xmlns="http://www.w3.org/2000/svg">' +
-      '<ellipse cx="50" cy="90" rx="24" ry="5" fill="#000" opacity=".22"/>' +
-      '<circle cx="24" cy="30" r="14" fill="#5b3d28"/>' +
-      '<circle cx="76" cy="30" r="14" fill="#5b3d28"/>' +
-      '<circle cx="24" cy="30" r="7.5" fill="#d9a07a"/>' +
-      '<circle cx="76" cy="30" r="7.5" fill="#d9a07a"/>' +
-      '<ellipse cx="50" cy="52" rx="35" ry="32" fill="#8a5d3b"/>' +
-      '<ellipse cx="50" cy="66" rx="19" ry="14" fill="#f0d6b4"/>' +
-      '<circle cx="34" cy="38" r="12" fill="#c98a6a" opacity=".35"/>' +
-      '<circle cx="66" cy="38" r="12" fill="#c98a6a" opacity=".35"/>' +
-      '<ellipse cx="38" cy="48" rx="6" ry="7.5" fill="#241610"/>' +
-      '<ellipse cx="62" cy="48" rx="6" ry="7.5" fill="#241610"/>' +
-      '<circle cx="40" cy="45" r="2.4" fill="#fff" opacity=".9"/>' +
-      '<circle cx="64" cy="45" r="2.4" fill="#fff" opacity=".9"/>' +
-      '<ellipse cx="50" cy="62" rx="7.5" ry="5.4" fill="#2b1c12"/>' +
-      '<path d="M43 72 Q50 78 57 72" stroke="#2b1c12" stroke-width="2.4" fill="none" stroke-linecap="round"/>' +
+    return '<svg'+cls+' viewBox="0 0 100 100" width="'+size+'" height="'+size+'" xmlns="http://www.w3.org/2000/svg">'+
+      '<ellipse cx="50" cy="90" rx="24" ry="5" fill="#000" opacity=".22"/>'+
+      '<circle cx="24" cy="30" r="14" fill="#5b3d28"/><circle cx="76" cy="30" r="14" fill="#5b3d28"/>'+
+      '<circle cx="24" cy="30" r="7.5" fill="#d9a07a"/><circle cx="76" cy="30" r="7.5" fill="#d9a07a"/>'+
+      '<ellipse cx="50" cy="52" rx="35" ry="32" fill="#8a5d3b"/>'+
+      '<ellipse cx="50" cy="66" rx="19" ry="14" fill="#f0d6b4"/>'+
+      '<circle cx="34" cy="38" r="12" fill="#c98a6a" opacity=".35"/><circle cx="66" cy="38" r="12" fill="#c98a6a" opacity=".35"/>'+
+      '<ellipse cx="38" cy="48" rx="6" ry="7.5" fill="#241610"/><ellipse cx="62" cy="48" rx="6" ry="7.5" fill="#241610"/>'+
+      '<circle cx="40" cy="45" r="2.4" fill="#fff" opacity=".9"/><circle cx="64" cy="45" r="2.4" fill="#fff" opacity=".9"/>'+
+      '<ellipse cx="50" cy="62" rx="7.5" ry="5.4" fill="#2b1c12"/>'+
+      '<path d="M43 72 Q50 78 57 72" stroke="#2b1c12" stroke-width="2.4" fill="none" stroke-linecap="round"/>'+
     "</svg>";
   },
   hive: function(size){
-    return this.w(
-      '<rect x="26" y="36" width="48" height="44" rx="5" fill="#c99552"/>' +
-      '<rect x="22" y="29" width="56" height="11" rx="4" fill="#9c6f3d"/>' +
-      '<line x1="26" y1="52" x2="74" y2="52" stroke="#9c6f3d" stroke-width="2.6"/>' +
-      '<line x1="26" y1="66" x2="74" y2="66" stroke="#9c6f3d" stroke-width="2.6"/>' +
-      '<circle cx="50" cy="59" r="4.4" fill="#ffe08a"/>' +
-      '<circle cx="50" cy="44" r="2.4" fill="#ffe08a"/>', size);
+    return this.w('<rect x="26" y="36" width="48" height="44" rx="5" fill="#c99552"/><rect x="22" y="29" width="56" height="11" rx="4" fill="#9c6f3d"/><line x1="26" y1="52" x2="74" y2="52" stroke="#9c6f3d" stroke-width="2.6"/><line x1="26" y1="66" x2="74" y2="66" stroke="#9c6f3d" stroke-width="2.6"/><circle cx="50" cy="59" r="4.4" fill="#ffe08a"/><circle cx="50" cy="44" r="2.4" fill="#ffe08a"/>', size);
   },
   rock: function(size){
     return this.w('<path d="M22 74 L29 42 L47 30 L71 38 L80 66 L68 79 L31 80 Z" fill="#8b9297"/><path d="M32 64 L45 47 L59 53 L62 71 L43 75 Z" fill="#a6adb2"/><ellipse cx="40" cy="47" rx="7" ry="4" fill="#c3c9cd" opacity=".7"/>', size);
@@ -297,70 +276,101 @@ var Art = {
     return this.w('<rect x="45" y="54" width="10" height="40" rx="3" fill="#5a3f2a"/><ellipse cx="50" cy="36" rx="31" ry="25" fill="#3a6b45"/><ellipse cx="37" cy="44" rx="18" ry="14" fill="#4a8152"/><ellipse cx="64" cy="27" rx="17" ry="13" fill="#2f5a3a"/>', size);
   },
   bee: function(size){
-    return this.w('<ellipse cx="50" cy="56" rx="21" ry="14" fill="#ffc94a"/><path d="M37 49 L37 63 M50 47 L50 65 M63 49 L63 63" stroke="#3a2a12" stroke-width="3.6"/><circle cx="73" cy="54" r="8.4" fill="#3a2a12"/><ellipse cx="35" cy="39" rx="13" ry="7" fill="#e2eeff" opacity=".8" transform="rotate(-18 35 39)"/><ellipse cx="53" cy="37" rx="12" ry="6.5" fill="#e2eeff" opacity=".65" transform="rotate(-12 53 37)"/>', size);
+    return this.w('<ellipse cx="50" cy="56" rx="21" ry="14" fill="#ffc94a"/><path d="M37 49 L37 63 M50 47 L50 65 M63 49 L63 63" stroke="#3a2a12" stroke-width="3.6"/><circle cx="73" cy="54" r="8.4" fill="#3a2a12"/><ellipse cx="35" cy="39" rx="13" ry="7" fill="#e2eeff" opacity=".8" transform="rotate(-18 35 39)"/>', size);
   },
   bowl: function(size, color){
-    return this.w('<path d="M18 46 L82 46 Q80 75 50 75 Q20 75 18 46 Z" fill="#d7dee2"/><ellipse cx="50" cy="46" rx="32" ry="8" fill="' + (color||"#e2a032") + '"/><ellipse cx="50" cy="44" rx="22" ry="4" fill="#fff" opacity=".28"/>', size);
+    return this.w('<path d="M18 46 L82 46 Q80 75 50 75 Q20 75 18 46 Z" fill="#d7dee2"/><ellipse cx="50" cy="46" rx="32" ry="8" fill="'+(color||"#e2a032")+'"/><ellipse cx="50" cy="44" rx="22" ry="4" fill="#fff" opacity=".28"/>', size);
   },
   bread: function(size){
     return this.w('<path d="M18 62 Q18 38 50 38 Q82 38 82 62 Q82 75 50 75 Q18 75 18 62 Z" fill="#d19a58"/><path d="M30 53 L44 45 M42 61 L58 47 M54 67 L70 51" stroke="#ad7538" stroke-width="3" stroke-linecap="round"/>', size);
   },
   larva: function(size){
-    return this.w('<ellipse cx="50" cy="56" rx="26" ry="15" fill="#f5e8c4"/><circle cx="30" cy="56" r="7.5" fill="#ecd9ae"/><circle cx="28" cy="53" r="1.8" fill="#5a4a2a"/><circle cx="45" cy="52" r="1.6" fill="#c8b58a"/><circle cx="58" cy="58" r="1.6" fill="#c8b58a"/>', size);
+    return this.w('<ellipse cx="50" cy="56" rx="26" ry="15" fill="#f5e8c4"/><circle cx="30" cy="56" r="7.5" fill="#ecd9ae"/><circle cx="28" cy="53" r="1.8" fill="#5a4a2a"/>', size);
   },
   pupa: function(size){
     return this.w('<ellipse cx="50" cy="54" rx="18" ry="25" fill="#edcf96"/><path d="M40 39 Q50 33 60 39 M40 54 Q50 48 60 54 M40 69 Q50 63 60 69" stroke="#d4b276" stroke-width="2.6" fill="none"/>', size);
   },
   honey: function(size){
-    return this.w('<path d="M50 21 L77 37 L77 67 L50 83 L23 67 L23 37 Z" fill="#f2b845"/><path d="M50 30 L69 41 L69 63 L50 74 L31 63 L31 41 Z" fill="#ffd98a"/><path d="M40 46 L46 42" stroke="#fff" stroke-width="3" opacity=".5" stroke-linecap="round"/>', size);
-  },
-  wax: function(size){
-    return this.w('<rect x="26" y="30" width="48" height="44" rx="6" fill="#d8c79a"/><path d="M50 26 L74 40 L74 64 L50 78 L26 64 L26 40 Z" fill="none" stroke="#b8a374" stroke-width="3"/>', size);
+    return this.w('<path d="M50 21 L77 37 L77 67 L50 83 L23 67 L23 37 Z" fill="#f2b845"/><path d="M50 30 L69 41 L69 63 L50 74 L31 63 L31 41 Z" fill="#ffd98a"/>', size);
   },
   medal: function(size){
     return this.w('<circle cx="50" cy="50" r="30" fill="#e8b04b"/><circle cx="50" cy="50" r="22" fill="#ffd27a"/><path d="M50 34 L56 46 L69 47 L59 56 L62 69 L50 62 L38 69 L41 56 L31 47 L44 46 Z" fill="#b8862b"/><path d="M34 22 L44 40 M66 22 L56 40" stroke="#9c6f3d" stroke-width="6" stroke-linecap="round"/>', size);
   },
   dog: function(size){
-    return this.w('<ellipse cx="50" cy="56" rx="27" ry="25" fill="#c09a6a"/><ellipse cx="25" cy="43" rx="9" ry="15" fill="#9c6f3d"/><ellipse cx="75" cy="43" rx="9" ry="15" fill="#9c6f3d"/><circle cx="41" cy="51" r="3.8" fill="#241610"/><circle cx="59" cy="51" r="3.8" fill="#241610"/><ellipse cx="50" cy="66" rx="7.5" ry="5.4" fill="#3a2418"/><path d="M50 70 Q50 78 44 79" stroke="#e88a8a" stroke-width="3" fill="none" stroke-linecap="round"/>', size);
+    return this.w('<ellipse cx="50" cy="56" rx="27" ry="25" fill="#c09a6a"/><ellipse cx="25" cy="43" rx="9" ry="15" fill="#9c6f3d"/><ellipse cx="75" cy="43" rx="9" ry="15" fill="#9c6f3d"/><circle cx="41" cy="51" r="3.8" fill="#241610"/><circle cx="59" cy="51" r="3.8" fill="#241610"/><ellipse cx="50" cy="66" rx="7.5" ry="5.4" fill="#3a2418"/>', size);
   },
   sensor: function(size){
-    return this.w('<rect x="24" y="28" width="52" height="44" rx="7" fill="#41545e"/><rect x="32" y="38" width="36" height="11" rx="3" fill="#7fae83"/><circle cx="38" cy="60" r="4.4" fill="#e8b04b"/><circle cx="52" cy="60" r="4.4" fill="#7fae83"/><circle cx="66" cy="60" r="4.4" fill="#7fae83"/><path d="M76 22 L84 14 M82 28 L92 24 M80 36 L90 36" stroke="#9fb4c9" stroke-width="3" stroke-linecap="round"/>', size);
+    return this.w('<rect x="24" y="28" width="52" height="44" rx="7" fill="#41545e"/><rect x="32" y="38" width="36" height="11" rx="3" fill="#7fae83"/><circle cx="38" cy="60" r="4.4" fill="#e8b04b"/><circle cx="52" cy="60" r="4.4" fill="#7fae83"/><circle cx="66" cy="60" r="4.4" fill="#7fae83"/>', size);
   },
   window: function(size){
-    return this.w('<rect x="20" y="22" width="60" height="58" rx="5" fill="#41545e"/><rect x="26" y="28" width="48" height="46" fill="#6b8f9a"/><line x1="50" y1="28" x2="50" y2="74" stroke="#41545e" stroke-width="4"/><line x1="26" y1="51" x2="74" y2="51" stroke="#41545e" stroke-width="4"/><circle cx="70" cy="70" r="3" fill="#e8b04b"/>', size);
+    return this.w('<rect x="20" y="22" width="60" height="58" rx="5" fill="#41545e"/><rect x="26" y="28" width="48" height="46" fill="#6b8f9a"/><line x1="50" y1="28" x2="50" y2="74" stroke="#41545e" stroke-width="4"/><line x1="26" y1="51" x2="74" y2="51" stroke="#41545e" stroke-width="4"/>', size);
   },
   leaf: function(size){
     return this.w('<path d="M20 70 Q30 30 70 24 Q74 62 34 76 Z" fill="#4f8457"/><path d="M34 68 Q46 52 64 40" stroke="#2f5539" stroke-width="3" fill="none"/>', size);
   },
-  guard: function(size){
-    return this.w('<circle cx="50" cy="42" r="17" fill="#e0c9a8"/><path d="M33 42 Q50 18 67 42" fill="#5b3d28"/><rect x="34" y="58" width="32" height="30" rx="6" fill="#3d5a8a"/><circle cx="43" cy="42" r="3.2" fill="#241610"/><circle cx="57" cy="42" r="3.2" fill="#241610"/>', size);
+  lock: function(size){
+    return this.w('<rect x="28" y="46" width="44" height="34" rx="5" fill="#8d6537"/><path d="M38 46 L38 34 Q38 20 50 20 Q62 20 62 34 L62 46" stroke="#c2c9cf" stroke-width="7" fill="none"/><circle cx="50" cy="62" r="4" fill="#2b1c12"/>', size);
   }
 };
 
+/* ================= 粒子 & 提示 ================= */
+function burst(x, y, color, n){
+  var count = n || 14;
+  for (var i=0;i<count;i++){
+    (function(){
+      var el = document.createElement("i");
+      el.className = "particle";
+      el.style.left = x + "px";
+      el.style.top = y + "px";
+      el.style.background = color || "#ffd27a";
+      var a = Math.random() * Math.PI * 2;
+      var d = 40 + Math.random() * 90;
+      el.style.setProperty("--dx", (Math.cos(a) * d).toFixed(0) + "px");
+      el.style.setProperty("--dy", (Math.sin(a) * d - 20).toFixed(0) + "px");
+      el.style.width = (5 + Math.random() * 6).toFixed(0) + "px";
+      el.style.height = el.style.width;
+      document.body.appendChild(el);
+      setTimeout(function(){ if (el.parentNode) el.parentNode.removeChild(el); }, 950);
+    })();
+  }
+}
+
+function burstAt(el, color, n){
+  if (!el) return;
+  var r = el.getBoundingClientRect();
+  burst(r.left + r.width/2, r.top + r.height/2, color, n);
+}
+
+function toast(text){
+  var el = document.createElement("div");
+  el.className = "toast";
+  el.textContent = text;
+  document.body.appendChild(el);
+  setTimeout(function(){ if (el.parentNode) el.parentNode.removeChild(el); }, 1700);
+}
+
 /* ================= 流程 ================= */
 var app = document.getElementById("app");
-var idx = 0, tries = 0, locked = false;
+var idx = 0, tries = 0, locked = false, autoTimer = null;
 
 function fmtRank(n){ return n <= 0 ? "S" : n <= 2 ? "A" : "B"; }
 
 function topHTML(){
-  var h = '<div class="top"><div class="hud">';
-  for (var i=0;i<LEVELS.length;i++){
-    h += '<i class="' + (i < idx ? "on" : (i === idx ? "cur" : "")) + '"></i>';
-  }
-  h += "</div><div class=\"tools\">" +
-       '<button class="tool" id="langBtn">' + (LANG === "en" ? "中" : "EN") + "</button>" +
-       '<button class="tool" id="muteBtn">' + (Save.d.mute ? "🔇" : "🔊") + "</button>" +
-       "</div></div>";
-  return h;
+  return '<div class="top"><div class="hud"></div><div class="tools">' +
+    '<button class="tool" id="mapBtn">🗺</button>' +
+    '<button class="tool" id="langBtn">' + (LANG === "en" ? "中" : "EN") + '</button>' +
+    '<button class="tool" id="muteBtn">' + (Save.d.mute ? "🔇" : "🔊") + '</button>' +
+    '</div></div>';
 }
 
-function bindTop(){
+function bindTop(backToMap){
+  var mb = document.getElementById("mapBtn");
+  if (mb) mb.onclick = function(){ Snd.sfx("map"); showMap(); };
   var lb = document.getElementById("langBtn");
   if (lb) lb.onclick = function(){
     LANG = (LANG === "zh") ? "en" : "zh";
     Save.save();
-    if (document.getElementById("stage")) renderLevel(); else intro();
+    if (document.getElementById("stage")) renderLevel(); else showMap();
   };
   var m = document.getElementById("muteBtn");
   if (m) m.onclick = function(){
@@ -370,36 +380,47 @@ function bindTop(){
   };
 }
 
+function clearAuto(){ if (autoTimer){ clearTimeout(autoTimer); autoTimer = null; } }
+
 function renderLevel(){
+  clearAuto();
   var L = LEVELS[idx];
   tries = 0;
   locked = false;
   app.innerHTML = topHTML() +
-    '<div class="card">' +
+    '<div class="card" id="card">' +
       '<div class="kicker"><span>' + T("第 " + (idx+1) + " / " + LEVELS.length + " 关", "Level " + (idx+1) + " / " + LEVELS.length) + "</span>" +
-      '<span class="goalTag">' + L.goal[LANG === "en" ? 1 : 0] + "</span></div>" +
+      '<span class="goalTag">' + (LANG === "en" ? L.goal[1] : L.goal[0]) + "</span></div>" +
       "<h2>" + (LANG === "en" ? L.t[1] : L.t[0]) + "</h2>" +
       '<p class="story">' + (LANG === "en" ? L.s[1] : L.s[0]) + "</p>" +
       '<div class="stage" id="stage"></div>' +
       '<div class="msg" id="msg"></div>' +
       '<div class="btns" id="btns"></div>' +
-    "</div>" +
-    '<div class="foot">' + T("🐻 熊的试吃员之路 · 进度自动保存", "🐻 Bear Taster · Progress saves automatically") + "</div>";
+    "</div>";
   bindTop();
   L.init();
 }
 
 function pass(){
   if (locked) return;
+  clearAuto();
   locked = true;
   var L = LEVELS[idx];
   var rank = fmtRank(tries);
-  var old = Save.d.ranks[idx];
-  if (!old || "SAB".indexOf(rank) < "SAB".indexOf(old)) Save.d.ranks[idx] = rank;
+  var k = Save.key(idx, "A");
+  var old = Save.d.ranks[k];
+  if (!old || "SAB".indexOf(rank) < "SAB".indexOf(old)) Save.d.ranks[k] = rank;
   if (Save.d.unlocked < idx + 2) Save.d.unlocked = Math.min(idx + 2, LEVELS.length);
   if (L.gal && Save.d.gallery.indexOf(L.gal) < 0) Save.d.gallery.push(L.gal);
+  Save.d.seen[k] = 1;
   Save.save();
+
   Snd.sfx("pass");
+  var stage = document.getElementById("stage");
+  burstAt(stage, "#ffd27a", 18);
+  if (rank === "S"){
+    setTimeout(function(){ Snd.sfx("gold"); burstAt(stage, "#fff2c4", 12); }, 220);
+  }
 
   var m = document.getElementById("msg");
   m.className = "msg ok";
@@ -408,53 +429,149 @@ function pass(){
 
   var b = document.getElementById("btns");
   b.innerHTML = "";
-  var btn = document.createElement("button");
-  btn.className = "btn primary";
-  btn.textContent = (idx === LEVELS.length - 1) ? T("看看结局 →", "See the ending →") : T("下一关 →", "Next →");
-  btn.onclick = function(){
+  var next = document.createElement("button");
+  next.className = "btn primary";
+  next.textContent = (idx === LEVELS.length - 1) ? T("看看结局 →", "See the ending →") : T("下一关 →", "Next →");
+  next.onclick = function(){
     if (idx === LEVELS.length - 1) ending();
     else { idx++; renderLevel(); }
   };
-  b.appendChild(btn);
+  b.appendChild(next);
+  var mapBtn = document.createElement("button");
+  mapBtn.className = "btn";
+  mapBtn.textContent = T("地图", "Map");
+  mapBtn.onclick = function(){ showMap(); };
+  b.appendChild(mapBtn);
 }
 
-function fail(text){
+/* 失败：抖动 + 1.2 秒后自动重开（不用点按钮） */
+function fail(text, onReset){
   if (locked) return;
   tries++;
   Snd.sfx("bad");
+  var card = document.getElementById("card");
+  if (card){ card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake"); }
   var m = document.getElementById("msg");
   m.className = "msg bad";
-  m.innerHTML = "<b>✘ " + text + "</b>";
-}
-
-function retry(fn){
-  var b = document.getElementById("btns");
-  b.innerHTML = "";
-  var btn = document.createElement("button");
-  btn.className = "btn";
-  btn.textContent = T("重来 ↺", "Retry ↺");
-  btn.onclick = function(){ Snd.sfx("tap"); fn(); };
-  b.appendChild(btn);
+  m.innerHTML = "<b>✘ " + text + "</b> <span style=\"opacity:.6;font-size:12px\">" + T("1 秒后自动重来", "restarting in 1s") + "</span>";
+  clearAuto();
+  autoTimer = setTimeout(function(){
+    if (!onReset) return;
+    locked = false;
+    var card2 = document.getElementById("card");
+    if (card2) card2.classList.remove("shake");
+    onReset();
+  }, 1200);
 }
 
 function budgetBar(cur, max){
-  var pct = Math.max(0, Math.min(100, cur / max * 100));
-  return '<div class="bar"><i style="width:' + pct + '%"></i></div>';
+  return '<div class="bar"><i style="width:' + Math.max(0, Math.min(100, cur / max * 100)) + '%"></i></div>';
 }
 
-/* ============ 1 推石（限步 + 障碍） ============ */
+/* ================= 地图 ================= */
+function showMap(){
+  clearAuto();
+  Snd.sfx("map");
+  if (!Save.d.seen.__map){ Save.d.seen.__map = 1; Save.save(); }
+
+  var nodes = "";
+  for (var i=0;i<LEVELS.length;i++){
+    var k = Save.key(i, "A");
+    var done = !!Save.d.seen[k];
+    var rank = Save.d.ranks[k];
+    var open = i < Save.d.unlocked;
+    var cls = "node" + (done ? " done" : (open ? " open" : " locked"));
+    if (done && rank === "S") cls += " gold";
+    var p = NODE_POS[i];
+    nodes += '<button class="' + cls + '" data-i="' + i + '" style="left:' + p[0] + '%;top:' + p[1] + '%;">' +
+             (done ? (rank || "✔") : (i + 1)) + '<i class="dot"></i></button>';
+  }
+
+  var doneCount = 0, goldCount = 0;
+  for (var j=0;j<LEVELS.length;j++){
+    var kk = Save.key(j, "A");
+    if (Save.d.seen[kk]){ doneCount++; if (Save.d.ranks[kk] === "S") goldCount++; }
+  }
+
+  app.innerHTML = topHTML() + 
+    '<div class="card">' +
+      '<div class="kicker"><span>' + T("特拉布宗山谷 · 四年攻防", "Trabzon Valley · Four Years") + "</span>" +
+      '<span class="goalTag">' + doneCount + " / " + LEVELS.length + " · 金 " + goldCount + "</span></div>" +
+      '<div class="mapWrap">' +
+        MAP_SVG +
+        nodes +
+      "</div>" +
+      '<div class="legend">' +
+        '<span><i style="background:#7fae83"></i>' + T("可挑战", "Open") + "</span>" +
+        '<span><i style="background:#e8b04b"></i>' + T("已通过", "Cleared") + "</span>" +
+        '<span><i style="background:#fff2c4"></i>' + T("S 级", "S rank") + "</span>" +
+        '<span><i style="background:#3a4a42"></i>' + T("未解锁", "Locked") + "</span>" +
+      "</div>" +
+      '<div class="btns" style="justify-content:center;margin-top:14px">' +
+        '<button class="btn primary" id="go">' + T("继续", "Continue") + "</button>" +
+      "</div>" +
+    "</div>" +
+    '<div class="foot">' + T("🐻 熊的试吃员之路 · V5", "🐻 Bear Taster · V5") + "</div>";
+
+  bindTop();
+  var ns = app.querySelectorAll(".node");
+  for (var n=0;n<ns.length;n++){
+    ns[n].onclick = (function(i, open){
+      return function(){
+        if (!open) return;
+        Snd.sfx("tap");
+        idx = i;
+        renderLevel();
+      };
+    })(+ns[n].getAttribute("data-i"), !ns[n].classList.contains("locked"));
+  }
+  document.getElementById("go").onclick = function(){
+    Snd.init(); Snd.startBGM(); Snd.sfx("tap");
+    idx = Math.min(Save.d.unlocked - 1, LEVELS.length - 1);
+    renderLevel();
+  };
+}
+
+var NODE_POS = [
+  [30, 34], [52, 40], [40, 48], [70, 66], [50, 55], [62, 52],
+  [34, 62], [44, 70], [80, 40], [66, 78], [24, 46], [86, 58]
+];
+
+var MAP_SVG = '<svg viewBox="0 0 360 420" xmlns="http://www.w3.org/2000/svg">' +
+  '<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">' +
+  '<stop offset="0" stop-color="#16261d"/><stop offset="1" stop-color="#0b120e"/></linearGradient></defs>' +
+  '<rect width="360" height="420" fill="url(#sky)"/>' +
+  '<path d="M0 120 L60 52 L110 96 L160 40 L220 100 L270 62 L360 118 L360 0 L0 0 Z" fill="#1b2c22"/>' +
+  '<path d="M0 130 L60 70 L110 110 L160 58 L220 112 L270 78 L360 128 L360 150 L0 150 Z" fill="#22352a" opacity=".8"/>' +
+  '<path d="M0 300 Q90 270 180 300 T360 292 L360 420 L0 420 Z" fill="#101a14"/>' +
+  '<ellipse cx="180" cy="230" rx="150" ry="90" fill="#16241b"/>' +
+  '<rect x="270" y="150" width="52" height="42" rx="4" fill="#3a4a52" stroke="#4d6470" stroke-width="2"/>' +
+  '<rect x="278" y="158" width="18" height="16" fill="#6b8f9a"/>' +
+  '<rect x="300" y="158" width="16" height="16" fill="#6b8f9a"/>' +
+  '<rect x="230" y="290" width="64" height="42" rx="4" fill="#3d4f58" stroke="#4d6470" stroke-width="2"/>' +
+  '<path d="M226 290 L262 268 L298 290 Z" fill="#4a5f6a"/>' +
+  '<circle cx="60" cy="340" r="22" fill="#20341f"/><circle cx="96" cy="352" r="17" fill="#253d24"/>' +
+  '<circle cx="30" cy="360" r="15" fill="#1d301c"/>' +
+  '<g opacity=".9">' +
+  '<rect x="120" y="196" width="16" height="20" rx="2" fill="#b98a4e"/>' +
+  '<rect x="142" y="200" width="14" height="18" rx="2" fill="#a87c44"/>' +
+  '<rect x="162" y="194" width="15" height="19" rx="2" fill="#b98a4e"/>' +
+  "</g>" +
+  '<text x="180" y="390" text-anchor="middle" fill="#4d6470" font-size="11" font-family="sans-serif">TRABZON VALLEY</text>' +
+"</svg>";
+
+/* ================= 关卡 1 推石 ================= */
 function L1(){
-  var W = 6, H = 6;
+  var W = 5, H = 5;
   var MAP = [
-    "......",
-    ".#.#..",
-    "..R..H",
-    ".#.#..",
-    ".#.#..",
-    "P.T..."
+    ".....",
+    ".#.#.",
+    "..R..",
+    ".#.#.",
+    "P.T.."
   ];
-  var p = {c:0, r:5}, s = {c:2, r:2}, T2 = {c:3, r:5};
-  var steps = 0, MAX = 20;
+  var p = {c:0, r:4}, s = {c:2, r:2}, T2 = {c:3, r:4};
+  var steps = 0, MAX = 14;
   var stage = document.getElementById("stage");
 
   function isWall(c, r){
@@ -463,13 +580,12 @@ function L1(){
   }
 
   function draw(){
-    var h = '<div class="grid g6">';
+    var h = '<div class="grid g5">';
     for (var r=0;r<H;r++){
       for (var c=0;c<W;c++){
         var ch = MAP[r].charAt(c);
         var inner = "";
         if (T2.c === c && T2.r === r) inner += '<span class="goal"></span>';
-        if (ch === "H") inner += Art.hive(28);
         if (s.c === c && s.r === r) inner += Art.rock(28);
         if (p.c === c && p.r === r) inner += Art.bear(30, true);
         h += '<div class="cell' + (ch === "#" ? " wall" : " land") + '">' + inner + "</div>";
@@ -479,8 +595,7 @@ function L1(){
     h += budgetBar(MAX - steps, MAX);
     h += '<div class="pad"><div class="row"><button data-d="u">↑</button></div>' +
          '<div class="row"><button data-d="l">←</button><button data-d="d">↓</button><button data-d="r">→</button></div></div>';
-    h += '<div class="small">' + T("步数 " + (MAX - steps) + " / " + MAX + " ｜ 把石头推进虚线坑，至少要绕两次路。",
-      "Steps " + (MAX - steps) + " / " + MAX + " ｜ Push the rock into the pit — the path bends twice.") + "</div>";
+    h += '<div class="small">' + T("把石头推进虚线坑", "Push the rock into the pit") + " · " + T("步数 " + (MAX-steps) + "/" + MAX, "Steps " + (MAX-steps) + "/" + MAX) + "</div>";
     stage.innerHTML = h;
     var bs = stage.querySelectorAll("[data-d]");
     for (var i=0;i<bs.length;i++){
@@ -489,7 +604,6 @@ function L1(){
   }
 
   function mv(d){
-    if (steps >= MAX) return;
     var map = {u:[0,-1], d:[0,1], l:[-1,0], r:[1,0]};
     var dd = map[d];
     var nc = p.c + dd[0], nr = p.r + dd[1];
@@ -505,8 +619,7 @@ function L1(){
     if (s.c === T2.c && s.r === T2.r){ draw(); pass(); return; }
     if (steps >= MAX){
       draw();
-      fail(T("步数用完了，石头还卡在半路", "Out of steps — the rock never made it."));
-      retry(function(){ L1(); });
+      fail(T("步数用完了", "Out of steps"), function(){ L1(); });
       return;
     }
     draw();
@@ -515,7 +628,7 @@ function L1(){
   draw();
 }
 
-/* ============ 2 巡逻守卫迷宫 ============ */
+/* ================= 关卡 2 走位 ================= */
 function L2(){
   var M = [
     [0,0,0,0,0,4],
@@ -526,20 +639,17 @@ function L2(){
     [0,1,0,1,0,0]
   ];
   var p = {c:0, r:5};
-  var guardPath = [[3,0],[3,1],[3,2],[3,3],[2,3],[2,2],[2,1],[2,0]];
-  var gi = 0;
-  var steps = 0, MAX = 18, over = false;
+  var steps = 0, MAX = 16, over = false;
   var stage = document.getElementById("stage");
 
   function draw(){
-    var g = guardPath[gi];
     var h = '<div class="grid g6">';
     for (var r=0;r<6;r++){
       for (var c=0;c<6;c++){
         var v = M[r][c];
         var inner = "";
-        if (v === 4) inner += Art.hive(26);
-        if (g[0] === c && g[1] === r) inner += Art.guard(26);
+        if (v === 4) inner += Art.hive(24);
+        else if (v === 2) inner += Art.leaf(22);
         if (p.c === c && p.r === r) inner += Art.bear(28, true);
         h += '<div class="cell' + (v === 1 ? " wall" : " land") + '">' + inner + "</div>";
       }
@@ -548,8 +658,7 @@ function L2(){
     h += budgetBar(MAX - steps, MAX);
     h += '<div class="pad"><div class="row"><button data-d="u">↑</button></div>' +
          '<div class="row"><button data-d="l">←</button><button data-d="d">↓</button><button data-d="r">→</button></div></div>';
-    h += '<div class="small">' + T("步数 " + (MAX - steps) + " / " + MAX + " ｜ 守卫每步走一格，撞上就被手电筒照到。",
-      "Steps " + (MAX - steps) + " / " + MAX + " ｜ The guard moves each step — don't get caught in the beam.") + "</div>";
+    h += '<div class="small">' + T("走到蜂箱", "Reach the hive") + " · " + T("步数 " + (MAX-steps) + "/" + MAX, "Steps " + (MAX-steps) + "/" + MAX) + "</div>";
     stage.innerHTML = h;
     var bs = stage.querySelectorAll("[data-d]");
     for (var i=0;i<bs.length;i++){
@@ -563,22 +672,13 @@ function L2(){
     var nc = p.c + dd[0], nr = p.r + dd[1];
     if (nc < 0 || nc > 5 || nr < 0 || nr > 5) return;
     if (M[nr][nc] === 1) return;
+    steps += (M[nr][nc] === 2 ? 2 : 1);
     p.c = nc; p.r = nr;
-    steps++;
-    gi = (gi + 1) % guardPath.length;
     Snd.sfx("step");
-    var g = guardPath[gi];
-    if (p.c === g[0] && p.r === g[1]){
-      over = true; draw();
-      fail(T("被守卫撞个正着", "Caught by the guard."));
-      retry(function(){ L2(); });
-      return;
-    }
     if (M[nr][nc] === 4){ draw(); pass(); return; }
-    if (steps >= MAX){
+    if (steps > MAX){
       over = true; draw();
-      fail(T("绕太久了，天快亮了", "Too slow — dawn is coming."));
-      retry(function(){ L2(); });
+      fail(T("步数用完", "Out of steps"), function(){ L2(); });
       return;
     }
     draw();
@@ -587,17 +687,16 @@ function L2(){
   draw();
 }
 
-/* ============ 3 挖地道（12 格 + 体力） ============ */
+/* ================= 关卡 3 挖地道 ================= */
 function L3(){
-  var MAT = ["soil","soil","concrete","soil","soil","soil","soil","rock","soil","soil","concrete","soil"];
+  var MAT = ["soil","soil","concrete","soil","soil","soil","soil","rock"];
   var NAMES = {soil:["泥土","Soil"], concrete:["混凝土","Concrete"], rock:["岩石","Rock"]};
   var ICON = {soil:"🟫", concrete:"⬜", rock:"🪨"};
   var picked = [];
-  var hp = 2;
   var stage = document.getElementById("stage");
 
   function draw(){
-    var h = '<div class="row12">';
+    var h = '<div class="row8">';
     for (var i=0;i<MAT.length;i++){
       var m = MAT[i];
       var sel = picked.indexOf(i) >= 0;
@@ -606,7 +705,7 @@ function L3(){
              '<span class="nm">' + (LANG === "en" ? NAMES[m][1] : NAMES[m][0]) + "</span></button>";
     }
     h += "</div>";
-    h += '<div class="small">' + T("选 4 格连在一起的泥土（体力 " + hp + "/2，挖错扣 1）", "Pick 4 touching soil tiles (stamina " + hp + "/2, a wrong pick costs 1)") + "</div>";
+    h += '<div class="small">' + T("选 3 格连在一起的泥土", "Pick 3 touching soil tiles") + "</div>";
     stage.innerHTML = h;
     var bs = stage.querySelectorAll(".mat");
     for (var j=0;j<bs.length;j++){
@@ -617,40 +716,30 @@ function L3(){
   function pick(i){
     var k = picked.indexOf(i);
     if (k >= 0){ picked.splice(k, 1); Snd.sfx("tap"); draw(); return; }
-    if (picked.length >= 4) return;
+    if (picked.length >= 3) return;
     picked.push(i);
     Snd.sfx("pick");
     draw();
-    if (picked.length === 4) check();
+    if (picked.length === 3) check();
   }
 
   function check(){
     var s = picked.slice().sort(function(a,b){ return a - b; });
-    var allSoil = true;
-    for (var i=0;i<4;i++) if (MAT[s[i]] !== "soil") allSoil = false;
-    var cont = true;
-    for (var j=1;j<4;j++) if (s[j] !== s[j-1] + 1) cont = false;
+    var allSoil = MAT[s[0]] === "soil" && MAT[s[1]] === "soil" && MAT[s[2]] === "soil";
+    var cont = (s[1] === s[0] + 1) && (s[2] === s[1] + 1);
     if (allSoil && cont){ pass(); return; }
-    hp--;
-    Snd.sfx("bee");
-    picked = [];
-    draw();
-    if (hp <= 0){
-      fail(T("体力耗尽，熊被塌方逼退", "Out of stamina — the tunnel collapses."));
-      retry(function(){ L3(); });
-      return;
-    }
-    fail(T("这一铲子挖空了（体力 -1）", "Wrong spot (stamina -1)"));
+    fail(allSoil ? T("要连着三格", "Three in a row") : T("挖到混凝土了", "That's concrete"), function(){
+      picked = []; draw();
+    });
   }
 
   draw();
 }
 
-/* ============ 4 借树（有风） ============ */
+/* ================= 关卡 4 借树 ================= */
 function L4(){
   var stage = document.getElementById("stage");
   var theta = 45, done = false;
-  var wind = 4;
 
   stage.innerHTML =
     '<div class="sliderWrap">' +
@@ -658,8 +747,7 @@ function L4(){
       '<div class="readout" id="ro"></div>' +
       '<div class="hint" id="hint"></div>' +
     "</div>" +
-    '<div class="small">' + T("树高 3.0m、枝长 2.0m；屋檐水平 1.5m、高 3.5m。今天有风，" + (wind > 0 ? "向右" : "向左") + "推 0.2m。",
-      "Tree 3.0 m, branch 2.0 m; eaves at 1.5 m out, 3.5 m up. Wind pushes " + (wind > 0 ? "right" : "left") + " 0.2 m today.") + "</div>";
+    '<div class="small">' + T("树高 3m、枝长 2m；屋檐在水平 1.5m、高 3.5m", "Tree 3 m, branch 2 m; eaves 1.5 m out, 3.5 m up") + "</div>";
 
   var sl = stage.querySelector("#ang");
   var ro = stage.querySelector("#ro");
@@ -667,19 +755,16 @@ function L4(){
 
   function calc(t){
     var rad = t * Math.PI / 180;
-    var drift = wind * 0.05;
-    return { tx: 2 * Math.sin(rad) + drift, ty: 3 + 2 * Math.cos(rad) };
+    return { tx: 2 * Math.sin(rad), ty: 3 + 2 * Math.cos(rad) };
   }
 
   function upd(){
     var v = calc(theta), hint, ok = false;
-    if (theta < 30) hint = T("太贴着树干，使不上劲", "Too close to the trunk");
-    else if (v.tx > 1.5) hint = T("树枝够不到货柜屋顶", "Falls short of the roof");
-    else if (v.ty < 3.5) hint = T("搭上去了，但高度不够", "Touching, not high enough");
-    else { hint = T("正好搭在屋檐上 ✓", "Lands on the eaves ✓"); ok = true; }
-    ro.innerHTML = T("角度", "Angle") + " <b>" + theta + "°</b> ｜ " +
-      T("实际末端 " + v.tx.toFixed(2) + "m / 高 " + v.ty.toFixed(2) + "m",
-        "Actual tip " + v.tx.toFixed(2) + " m / " + v.ty.toFixed(2) + " m up");
+    if (theta < 30) hint = T("太贴着树干", "Too close to the trunk");
+    else if (v.tx > 1.5) hint = T("够不到屋顶", "Falls short");
+    else if (v.ty < 3.5) hint = T("高度不够", "Not high enough");
+    else { hint = T("正好搭上 ✓", "Lands on the eaves ✓"); ok = true; }
+    ro.innerHTML = T("角度", "Angle") + " <b>" + theta + "°</b> ｜ " + v.tx.toFixed(2) + "m / " + v.ty.toFixed(2) + "m";
     hh.textContent = hint;
     hh.className = "hint" + (ok ? " ok" : "");
   }
@@ -694,9 +779,9 @@ function L4(){
   btn.onclick = function(){
     if (done) return;
     var v = calc(theta);
-    if (theta < 30) fail(T("太陡，熊一踩就滑", "Too steep — the bear slips"));
-    else if (v.tx > 1.5) fail(T("被风吹得更偏了，够不着", "The wind pushes it wide of the roof"));
-    else if (v.ty < 3.5) fail(T("高度不够", "Not high enough"));
+    if (theta < 30) fail(T("太陡，滑下来", "Too steep"), function(){ done = false; });
+    else if (v.tx > 1.5) fail(T("够不到屋顶", "Falls short"), function(){ done = false; });
+    else if (v.ty < 3.5) fail(T("高度不够", "Not high enough"), function(){ done = false; });
     else { done = true; pass(); }
   };
   b.appendChild(btn);
@@ -704,24 +789,22 @@ function L4(){
   upd();
 }
 
-/* ============ 5 避蜂（12 波 + 加速） ============ */
+/* ================= 关卡 5 避蜂 ================= */
 function L5(){
   var stage = document.getElementById("stage");
-  var seq = ["u","l","r","d","u","d","l","r","d","u","r","l"];
+  var seq = ["u","l","r","d","u","d"];
   var AR = {u:"⬆️", r:"➡️", d:"⬇️", l:"⬅️"};
-  var miss = 0, combo = 0, over = false, resolve = null;
+  var miss = 0, over = false, resolve = null;
 
   stage.innerHTML =
-    '<div class="waveBox"><div class="combo" id="combo"></div>' +
-      '<div class="waveArrow" id="arrow">' + Art.bee(50) + "</div>" +
-      '<div class="sub" id="sub">' + T("12 波，反应时间越来越短", "12 waves — the window keeps shrinking") + "</div></div>" +
+    '<div class="waveBox"><div class="waveArrow" id="arrow">' + Art.bee(50) + "</div>" +
+      '<div class="sub" id="sub">' + T("看清方向，用毛皮挡", "Block the right side") + "</div></div>" +
     '<div class="pad"><div class="row"><button data-d="u">⬆️</button></div>' +
       '<div class="row"><button data-d="l">⬅️</button><button data-d="d">⬇️</button><button data-d="r">➡️</button></div></div>' +
-    '<div class="small">' + T("错 3 次才失败，连击越多越快。", "Three misses fail. Combos speed it up.") + "</div>";
+    '<div class="small">' + T("错 3 次失败", "Three misses fail") + "</div>";
 
   var arrow = stage.querySelector("#arrow");
   var sub = stage.querySelector("#sub");
-  var comboEl = stage.querySelector("#combo");
 
   var bs = stage.querySelectorAll("[data-d]");
   for (var i=0;i<bs.length;i++){
@@ -742,29 +825,23 @@ function L5(){
     if (over) return;
     if (i >= seq.length){ pass(); return; }
     var dir = seq[i];
-    var window_ms = Math.max(650, 1150 - i * 35 - combo * 40);
     arrow.innerHTML = AR[dir];
     sub.textContent = T("第 " + (i+1) + " / " + seq.length + " 波", "Wave " + (i+1) + " / " + seq.length);
-    comboEl.textContent = combo >= 2 ? ("COMBO x" + combo) : "";
-    clickWait(window_ms).then(function(got){
+    clickWait(1150).then(function(got){
       if (over) return;
       if (got === dir){
-        combo++;
         arrow.innerHTML = "🛡️";
         sub.textContent = T("挡住了", "Blocked");
         Snd.sfx("ok");
       } else {
         miss++;
-        combo = 0;
         arrow.innerHTML = "💥";
         sub.textContent = (got === null ? T("没挡住", "Missed") : T("挡错边", "Wrong side")) + "（" + miss + "/3）";
         Snd.sfx("bee");
       }
       if (miss >= 3){
         over = true;
-        arrow.innerHTML = "🐝🐝🐝";
-        fail(T("被蜇了三次，熊撤退", "Stung three times — the bear retreats."));
-        retry(function(){ L5(); });
+        fail(T("被蜇了三次", "Stung three times"), function(){ L5(); });
         return;
       }
       wait(200).then(function(){ next(i + 1); });
@@ -774,29 +851,25 @@ function L5(){
   next(0);
 }
 
-/* ============ 6 蜂巢（5 层 + 空层） ============ */
+/* ================= 关卡 6 蜂巢 ================= */
 function L6(){
   var stage = document.getElementById("stage");
   var layers = [
-    { k:"larva", nm:["幼虫","Larvae"], d:["最软，蛋白质最多","Softest — most protein"], art:"larva", empty:false },
-    { k:"wax",   nm:["蜡封","Wax cap"], d:["硬的，里面是空的","Hard, and empty inside"], art:"wax", empty:true },
-    { k:"pupa",  nm:["蜂蛹","Pupae"], d:["半软，蛋白质和脂肪","Firm — protein and fat"], art:"pupa", empty:false },
-    { k:"honey", nm:["蜂蜜","Honey"], d:["最后才轮到，补热量","Dessert — calories last"], art:"honey", empty:false }
+    { k:"larva", nm:["幼虫","Larvae"], d:["最软，蛋白质最多","Softest — most protein"], art:"larva" },
+    { k:"pupa",  nm:["蜂蛹","Pupae"],  d:["半软，蛋白质和脂肪","Firm — protein and fat"], art:"pupa" },
+    { k:"honey", nm:["蜂蜜","Honey"],  d:["最后才轮到","Dessert — last"], art:"honey" }
   ];
   var ORDER = ["larva","pupa","honey"];
   var state = {larva:0, pupa:0, honey:0};
-  var step = 0, bees = 0, locked2 = false;
+  var step = 0, bees = 0;
 
   function draw(){
     var h = '<div class="layers">';
     for (var i=0;i<layers.length;i++){
       var L = layers[i];
-      var open = !L.empty && state[L.k] >= 2;
-      var pips = L.empty ? "✕" : "";
-      if (!L.empty){
-        pips = "";
-        for (var j=0;j<2;j++) pips += (j < (2 - state[L.k]) ? "●" : "○");
-      }
+      var open = state[L.k] >= 2;
+      var pips = "";
+      for (var j=0;j<2;j++) pips += (j < (2 - state[L.k]) ? "●" : "○");
       h += '<button class="layer' + (open ? " open" : "") + '" data-k="' + L.k + '">' +
              '<span class="ic">' + Art[L.art](26) + "</span>" +
              '<span class="nm">' + (LANG === "en" ? L.nm[1] : L.nm[0]) + "</span>" +
@@ -804,76 +877,61 @@ function L6(){
              '<span class="pips">' + pips + "</span></button>";
     }
     h += "</div>";
-    h += '<div class="small">' + T("按熊的吃法撕开：先软后硬、先蛋白后蜜（3 次失误失败）。", "Tear in the bear's order: soft first, protein before honey (3 strikes).") + "</div>";
+    h += '<div class="small">' + T("每层撕两下，先软后硬", "Two tears each, soft first") + "</div>";
     stage.innerHTML = h;
     var bs = stage.querySelectorAll(".layer");
     for (var n=0;n<bs.length;n++){
-      bs[n].onclick = (function(k){ return function(){ if(!locked2) hit(k); }; })(bs[n].getAttribute("data-k"));
+      bs[n].onclick = (function(k){ return function(){ if(!locked) hit(k); }; })(bs[n].getAttribute("data-k"));
     }
   }
 
   function hit(k){
-    if (locked2) return;
-    var L = null;
-    for (var i=0;i<layers.length;i++) if (layers[i].k === k) L = layers[i];
-    if (!L || L.empty){
-      bees++;
-      fail(T("蜡封是空的——白咬一口（" + bees + "/3）", "The wax cap is empty — wasted bite (" + bees + "/3)"));
-      Snd.sfx("bee");
-      if (bees >= 3){ locked2 = true; retry(function(){ L6(); }); }
-      return;
-    }
-    if (state[k] >= 2) return;
+    if (locked || state[k] >= 2) return;
     if (ORDER[step] !== k){
       bees++;
-      fail(T("顺序不对——先吃软的那层（" + bees + "/3）", "Wrong order — the soft layer comes first (" + bees + "/3)"));
       Snd.sfx("bee");
-      if (bees >= 3){ locked2 = true; retry(function(){ L6(); }); }
+      fail(T("顺序不对（" + bees + "/3）", "Wrong order (" + bees + "/3)"), function(){
+        if (bees >= 3){ L6(); } else { draw(); }
+      });
+      if (bees >= 3) locked = true;
       return;
     }
     state[k]++;
     Snd.sfx("tap");
     if (state[k] === 2) step++;
     draw();
-    if (state.larva >= 2 && state.pupa >= 2 && state.honey >= 2){
-      locked2 = true;
-      pass();
-    }
+    burstAt(stage.querySelector('[data-k="' + k + '"]'), "#ffd27a", 6);
+    if (state.larva >= 2 && state.pupa >= 2 && state.honey >= 2) pass();
   }
 
   draw();
 }
 
-/* ============ 7 蜂蜜盲测（两轮） ============ */
+/* ================= 关卡 7 蜂蜜 ================= */
 function L7(){
   var stage = document.getElementById("stage");
   var bowls = [
-    { k:"anz",      nm:["安泽尔蜜","Anzer honey"],     sub:["高山野花，深琥珀色","Alpine, deep amber"], c:"#8a5a1e" },
-    { k:"flower",   nm:["百花蜜","Wildflower"],        sub:["金黄，花香柔和","Golden, soft floral"], c:"#e2a032" },
-    { k:"chestnut", nm:["栗树蜜","Chestnut"],          sub:["深色，入口带苦","Dark, bitter finish"], c:"#5b3a1c" },
-    { k:"jam",      nm:["酸樱桃果酱","Cherry jam"],    sub:["对照组","Control"], c:"#a8324a" }
+    { k:"anz",      nm:["安泽尔蜜","Anzer honey"],   sub:["高山野花，深琥珀色","Alpine, deep amber"], c:"#8a5a1e" },
+    { k:"flower",   nm:["百花蜜","Wildflower"],      sub:["金黄，花香柔和","Golden, soft floral"], c:"#e2a032" },
+    { k:"chestnut", nm:["栗树蜜","Chestnut"],        sub:["深色，带苦味","Dark, bitter"], c:"#5b3a1c" },
+    { k:"jam",      nm:["酸樱桃果酱","Cherry jam"],  sub:["对照组","Control"], c:"#a8324a" }
   ];
   var ORDER = ["anz","flower","chestnut","jam"];
   var order = [];
-  var round = 1;
 
   function draw(){
-    var h = '<div class="kicker" style="justify-content:center;margin-bottom:8px">' +
-      T("第 " + round + " / 2 轮" + (round === 2 ? "（文字已隐藏，凭记忆）" : ""),
-        "Round " + round + " / 2" + (round === 2 ? " (labels hidden — use memory)" : "")) + "</div>";
-    h += '<div class="bowls">';
+    var h = '<div class="bowls">';
     for (var i=0;i<bowls.length;i++){
       var b = bowls[i];
       var pos = order.indexOf(b.k);
-      var showName = (round === 1);
       h += '<button class="bowl' + (pos >= 0 ? " picked" : "") + '" data-k="' + b.k + '">' +
-             '<span class="rank">' + (pos >= 0 ? (pos + 1) : "?") + "</span>" +
-             '<span class="pic">' + Art.bowl(32, b.c) + "</span>" +
-             '<span class="nm">' + (showName ? (LANG === "en" ? b.nm[1] : b.nm[0]) : "？？？") + "</span>" +
-             '<span class="sub">' + (showName ? (LANG === "en" ? b.sub[1] : b.sub[0]) : T("凭颜色判断","Judge by color")) + "</span></button>";
+             '<span class="rank">' + (pos >= 0 ? (pos+1) : "?") + "</span>" +
+             '<span class="pic">' + Art.bowl(30, b.c) + "</span>" +
+             '<span class="nm">' + (LANG === "en" ? b.nm[1] : b.nm[0]) + "</span>" +
+             '<span class="sub">' + (LANG === "en" ? b.sub[1] : b.sub[0]) + "</span></button>";
     }
     h += "</div>";
-    h += '<div class="small">' + T("按熊的第一口顺序点。第二轮碗的位置会打乱。", "Tap in the bear's bite order. Bowls reshuffle in round two.") + "</div>";
+    h += '<div class="small">' + T("按熊的第一口顺序点", "Tap in the bear's bite order") + "</div>";
     stage.innerHTML = h;
     var bs = stage.querySelectorAll(".bowl");
     for (var j=0;j<bs.length;j++){
@@ -892,51 +950,37 @@ function L7(){
   function check(){
     var ok = true;
     for (var i=0;i<4;i++) if (order[i] !== ORDER[i]) ok = false;
-    if (!ok){
-      fail(T("顺序不对——它第一口是最贵那碗", "Wrong order — the priciest bowl comes first."));
-      order = []; draw();
-      retry(function(){ L7(); });
-      return;
-    }
-    if (round === 1){
-      round = 2; order = [];
-      bowls.sort(function(){ return Math.random() - 0.5; });
-      Snd.sfx("ok");
-      draw();
-      return;
-    }
-    pass();
+    if (ok){ pass(); return; }
+    fail(T("顺序不对", "Wrong order"), function(){ order = []; draw(); });
   }
 
   draw();
 }
 
-/* ============ 8 面包盲测（5 种） ============ */
+/* ================= 关卡 8 面包 ================= */
 function L8(){
   var stage = document.getElementById("stage");
   var breads = [
     { k:"rye",   nm:["全麦麸皮","Whole-wheat bran"], sub:["当地传统","Local classic"] },
     { k:"sour",  nm:["酸种","Sourdough"],           sub:["天然酵母","Naturally leavened"] },
-    { k:"corn",  nm:["玉米面包","Corn bread"],      sub:["黑海沿岸常见","Common on the coast"] },
-    { k:"white", nm:["白面包","White loaf"],        sub:["松软但没味道","Soft but bland"] },
     { k:"plain", nm:["市场面包","Market bread"],    sub:["工厂货","Factory loaf"] }
   ];
-  var ORDER = ["rye","sour","corn","white","plain"];
+  var ORDER = ["rye","sour","plain"];
   var order = [];
 
   function draw(){
-    var h = '<div class="bowls" style="grid-template-columns:1fr 1fr">';
+    var h = '<div class="bowls">';
     for (var i=0;i<breads.length;i++){
       var b = breads[i];
       var pos = order.indexOf(b.k);
       h += '<button class="bowl' + (pos >= 0 ? " picked" : "") + '" data-k="' + b.k + '">' +
-             '<span class="rank">' + (pos >= 0 ? (pos + 1) : "?") + "</span>" +
+             '<span class="rank">' + (pos >= 0 ? (pos+1) : "?") + "</span>" +
              '<span class="pic">' + Art.bread(30) + "</span>" +
              '<span class="nm">' + (LANG === "en" ? b.nm[1] : b.nm[0]) + "</span>" +
              '<span class="sub">' + (LANG === "en" ? b.sub[1] : b.sub[0]) + "</span></button>";
     }
     h += "</div>";
-    h += '<div class="small">' + T("五种面包按熊的喜欢程度排。", "Rank five breads by preference.") + "</div>";
+    h += '<div class="small">' + T("三种面包按喜欢程度排", "Rank three breads") + "</div>";
     stage.innerHTML = h;
     var bs = stage.querySelectorAll(".bowl");
     for (var j=0;j<bs.length;j++){
@@ -949,75 +993,70 @@ function L8(){
     order.push(k);
     Snd.sfx("pick");
     draw();
-    if (order.length === 5) check();
+    if (order.length === 3) check();
   }
 
   function check(){
     var ok = true;
-    for (var i=0;i<5;i++) if (order[i] !== ORDER[i]) ok = false;
+    for (var i=0;i<3;i++) if (order[i] !== ORDER[i]) ok = false;
     if (ok){ pass(); return; }
-    fail(T("熊还是认当地最传统的味道", "The bear still prefers the local classic."));
-    order = []; draw();
-    retry(function(){ L8(); });
+    fail(T("顺序不对", "Wrong order"), function(){ order = []; draw(); });
   }
 
   draw();
 }
 
-/* ============ 9 撬窗（密码锁） ============ */
+/* ================= 关卡 9 撬窗 ================= */
 function L9(){
   var stage = document.getElementById("stage");
-  var nums = [0,0,0];
-  var ANSWER = [5,2,8];
+  var steps = [
+    { k:"seam", nm:["扒窗缝","Wedge the gap"], d:["先插进窗框","Claws into the gap first"] },
+    { k:"lock", nm:["撬门锁","Pry the latch"], d:["够到锁舌","Then reach the latch"] },
+    { k:"push", nm:["顶开窗","Shoulder open"], d:["用肩膀顶","Shove with the shoulder"] }
+  ];
+  var ORDER = ["seam","lock","push"];
+  var SHOW = [2,0,1];
+  var built = [];
 
   function draw(){
-    var h = '<div class="dial">';
-    for (var i=0;i<3;i++){
-      h += '<div class="dialBox"><div class="num">' + nums[i] + "</div>" +
-           '<div class="btns2"><button data-i="' + i + '" data-v="-1">−</button>' +
-           '<button data-i="' + i + '" data-v="1">+</button></div></div>';
+    var h = '<div class="layers">';
+    for (var i=0;i<SHOW.length;i++){
+      var L = steps[SHOW[i]];
+      var done = built.indexOf(L.k) >= 0;
+      h += '<button class="layer' + (done ? " open" : "") + '" data-k="' + L.k + '">' +
+             '<span class="ic">' + Art.window(26) + "</span>" +
+             '<span class="nm">' + (LANG === "en" ? L.nm[1] : L.nm[0]) + "</span>" +
+             '<span class="d">' + (LANG === "en" ? L.d[1] : L.d[0]) + "</span>" +
+             '<span class="pips">' + (done ? "●" : "○") + "</span></button>";
     }
     h += "</div>";
-    h += '<div class="clues">' +
-      "① " + T("三个数加起来是 15", "The three numbers add up to 15") + "<br>" +
-      "② " + T("第一个数比第二个大 3", "The first is 3 more than the second") + "<br>" +
-      "③ " + T("第三个数比第一个大 3", "The third is 3 more than the first") +
-      "</div>";
-    h += '<div class="small">' + T("推出三个数字，再顶开铁窗。", "Work out the three digits, then shoulder the window open.") + "</div>";
+    h += '<div class="small">' + T("按熊实际动手的顺序点", "Tap in the order the bear works") + "</div>";
     stage.innerHTML = h;
-    var bs = stage.querySelectorAll("[data-i]");
-    for (var j=0;j<bs.length;j++){
-      bs[j].onclick = (function(i, v){
-        return function(){
-          if (locked) return;
-          nums[i] = (nums[i] + v + 10) % 10;
-          Snd.sfx("tap");
-          draw();
-        };
-      })(+bs[j].getAttribute("data-i"), +bs[j].getAttribute("data-v"));
+    var bs = stage.querySelectorAll(".layer");
+    for (var n=0;n<bs.length;n++){
+      bs[n].onclick = (function(k){ return function(){ if(!locked) pick(k); }; })(bs[n].getAttribute("data-k"));
     }
   }
 
-  draw();
+  function pick(k){
+    if (locked || built.indexOf(k) >= 0) return;
+    if (ORDER[built.length] !== k){
+      fail(T("顺序不对", "Wrong order"), function(){ L9(); });
+      return;
+    }
+    built.push(k);
+    Snd.sfx("tap");
+    draw();
+    if (built.length === 3) pass();
+  }
 
-  var b = document.getElementById("btns");
-  b.innerHTML = "";
-  var btn = document.createElement("button");
-  btn.className = "btn primary";
-  btn.textContent = T("顶开铁窗", "Force it open");
-  btn.onclick = function(){
-    if (locked) return;
-    if (nums[0] === ANSWER[0] && nums[1] === ANSWER[1] && nums[2] === ANSWER[2]){ pass(); }
-    else fail(T("锁扣没弹开——组合不对", "The latch holds — wrong combination."));
-  };
-  b.appendChild(btn);
+  draw();
 }
 
-/* ============ 10 屋顶推箱（有风 + 窄区间） ============ */
+/* ================= 关卡 10 推箱 ================= */
 function L10(){
   var stage = document.getElementById("stage");
   var power = 50, done = false;
-  var wind = 5;
 
   stage.innerHTML =
     '<div class="sliderWrap">' +
@@ -1025,26 +1064,19 @@ function L10(){
       '<div class="readout" id="ro"></div>' +
       '<div class="hint" id="hint"></div>' +
     "</div>" +
-    '<div class="small">' + T("落点要在 48–56 之间。今天顺风 +5，实际落点 = 力度 + 风。",
-      "Land between 48 and 56. Tailwind +5 — final spot = force + wind.") + "</div>";
+    '<div class="small">' + T("落点 40–70 都算成功", "Land anywhere 40–70") + "</div>";
 
   var sl = stage.querySelector("#pw");
   var ro = stage.querySelector("#ro");
   var hh = stage.querySelector("#hint");
 
-  function spot(){ return power + wind; }
-
   function upd(){
-    var s = spot();
-    var ok = (s >= 48 && s <= 56);
+    var ok = (power >= 40 && power <= 70);
     var msg;
-    if (s < 40) msg = T("太轻，卡在屋檐", "Too weak — snags the eaves");
-    else if (s < 48) msg = T("差一点，滑不到草地", "Close — dies short of the grass");
-    else if (s <= 56) msg = T("正好落在草地上 ✓", "Lands right on the grass ✓");
-    else if (s <= 68) msg = T("滑过头了，滚进沟里", "Slides past into the ditch");
-    else msg = T("砸下去，蜂箱碎了", "Smashes down — the hive breaks");
-    ro.innerHTML = T("力度", "Force") + " <b>" + power + "</b> ｜ " +
-      T("实际落点", "Actual spot") + " <b>" + s + "</b>";
+    if (power < 40) msg = T("太轻，卡在屋檐", "Too weak — snags the eaves");
+    else if (power <= 70) msg = T("落在草地上 ✓", "Lands on the grass ✓");
+    else msg = T("太猛，砸碎了", "Too hard — smashed");
+    ro.innerHTML = T("力度", "Force") + " <b>" + power + "</b>";
     hh.textContent = msg;
     hh.className = "hint" + (ok ? " ok" : "");
   }
@@ -1057,25 +1089,23 @@ function L10(){
   btn.textContent = T("推下去", "Push it down");
   btn.onclick = function(){
     if (done) return;
-    var s = spot();
-    if (s >= 48 && s <= 56){ done = true; pass(); }
-    else if (s < 48) fail(T("推得太轻，蜂箱还在屋檐上", "Too weak — still on the eaves."));
-    else fail(T("力度过头了，蜂箱滚进沟里", "Too hard — it rolls into the ditch."));
+    if (power >= 40 && power <= 70){ done = true; pass(); }
+    else if (power < 40) fail(T("太轻了", "Too weak"), function(){ done = false; });
+    else fail(T("太猛了", "Too hard"), function(){ done = false; });
   };
   b.appendChild(btn);
 
   upd();
 }
 
-/* ============ 11 狗找病箱（9 箱 3 个） ============ */
+/* ================= 关卡 11 狗找病箱 ================= */
 function L11(){
   var stage = document.getElementById("stage");
   var boxes = [
-    { bad:false, odor:42 }, { bad:true, odor:57 }, { bad:false, odor:44 },
-    { bad:false, odor:48 }, { bad:true, odor:59 }, { bad:false, odor:39 },
-    { bad:true, odor:55 }, { bad:false, odor:46 }, { bad:false, odor:41 }
+    { bad:false, odor:42 }, { bad:true, odor:58 }, { bad:false, odor:44 },
+    { bad:false, odor:46 }, { bad:true, odor:56 }, { bad:false, odor:39 }
   ];
-  var found = [], wrong = 0;
+  var found = [];
 
   function draw(){
     var h = '<div class="grid g5" style="grid-template-columns:repeat(3,1fr);max-width:310px">';
@@ -1089,8 +1119,7 @@ function L11(){
            T("气味 ", "Odor ") + b.odor + "</span></button>";
     }
     h += "</div>";
-    h += '<div class="small">' + T("找出 3 个感染箱，只要错 1 次工蜂就炸窝。读数差距很小，看仔细。",
-      "Find 3 infected hives — one wrong guess and the colony erupts. The readings are close.") + "</div>";
+    h += '<div class="small">' + T("找出 2 个感染箱，错 1 次重来", "Find 2 infected hives — one mistake resets") + "</div>";
     stage.innerHTML = h;
     var bs = stage.querySelectorAll("[data-i]");
     for (var j=0;j<bs.length;j++){
@@ -1103,30 +1132,26 @@ function L11(){
     if (boxes[i].bad){
       found.push(i);
       Snd.sfx("ok");
+      burstAt(stage.querySelector('[data-i="' + i + '"]'), "#ffd27a", 8);
       draw();
-      if (found.length === 3) pass();
+      if (found.length === 2) pass();
     } else {
-      wrong++;
       Snd.sfx("bee");
-      fail(T("这箱是干净的——狗没坐下", "That hive is clean — the dog stays put."));
-      retry(function(){ L11(); });
+      fail(T("这箱是干净的", "That hive is clean"), function(){ L11(); });
     }
   }
 
   draw();
 }
 
-/* ============ 12 电子鼻（5 样 2 假） ============ */
+/* ================= 关卡 12 电子鼻 ================= */
 function L12(){
   var stage = document.getElementById("stage");
   var samples = [
-    { k:"a", nm:["样本 A","Sample A"], sugar:"78", pollen:"92", aroma:"86", water:"17", fake:false },
-    { k:"b", nm:["样本 B","Sample B"], sugar:"81", pollen:"11", aroma:"38", water:"24", fake:true },
-    { k:"c", nm:["样本 C","Sample C"], sugar:"76", pollen:"89", aroma:"83", water:"18", fake:false },
-    { k:"d", nm:["样本 D","Sample D"], sugar:"83", pollen:"14", aroma:"41", water:"26", fake:true },
-    { k:"e", nm:["样本 E","Sample E"], sugar:"74", pollen:"90", aroma:"88", water:"16", fake:false }
+    { k:"a", nm:["样本 A","Sample A"], sugar:"78", pollen:"92", aroma:"86", fake:false },
+    { k:"b", nm:["样本 B","Sample B"], sugar:"81", pollen:"12", aroma:"38", fake:true },
+    { k:"c", nm:["样本 C","Sample C"], sugar:"76", pollen:"89", aroma:"83", fake:false }
   ];
-  var picked = [];
   var done = false;
 
   function draw(){
@@ -1136,13 +1161,12 @@ function L12(){
       h += '<div class="layer" style="cursor:default">' +
              '<span class="ic">' + Art.sensor(24) + "</span>" +
              '<span class="nm">' + (LANG === "en" ? s.nm[1] : s.nm[0]) + "</span>" +
-             '<span class="d">' + T("糖 " + s.sugar + " · 花粉 " + s.pollen + " · 香气 " + s.aroma + " · 水 " + s.water,
-               "Sug " + s.sugar + " · Pol " + s.pollen + " · Aro " + s.aroma + " · H2O " + s.water) + "</span>" +
-             '<span class="pips">' + (picked.indexOf(s.k) >= 0 ? "●" : "") + "</span></div>";
+             '<span class="d">' + T("糖 " + s.sugar + " · 花粉 " + s.pollen + " · 香气 " + s.aroma,
+               "Sug " + s.sugar + " · Pol " + s.pollen + " · Aro " + s.aroma) + "</span>" +
+             '<span class="pips"></span></div>';
     }
     h += "</div>";
-    h += '<div class="small">' + T("掺糖浆的假货：花粉低、香气薄、水分高。挑出 2 个，选错一次重来。",
-      "Syrup-cut fakes: low pollen, thin aroma, high water. Pick 2 — one mistake resets.") + "</div>";
+    h += '<div class="small">' + T("花粉低、香气薄的是假货", "Low pollen and thin aroma means fake") + "</div>";
     h += '<div class="bowls" style="grid-template-columns:repeat(3,1fr);margin-top:10px">';
     for (var j=0;j<samples.length;j++){
       h += '<button class="bowl" data-k="' + samples[j].k + '"><span class="nm">' +
@@ -1159,17 +1183,9 @@ function L12(){
   function pick(k){
     var s = null;
     for (var i=0;i<samples.length;i++) if (samples[i].k === k) s = samples[i];
-    if (!s || picked.indexOf(k) >= 0) return;
-    if (s.fake){
-      picked.push(k);
-      Snd.sfx("ok");
-      draw();
-      if (picked.length === 2){ done = true; pass(); }
-    } else {
-      Snd.sfx("bee");
-      fail(T("这是真蜜——花粉撑得住", "That one is real — pollen holds up."));
-      retry(function(){ L12(); });
-    }
+    if (!s) return;
+    if (s.fake){ done = true; pass(); }
+    else fail(T("这是真蜜", "That one is real"), function(){ done = false; });
   }
 
   draw();
@@ -1177,79 +1193,80 @@ function L12(){
 
 /* ================= 关卡表 ================= */
 var LEVELS = [
-  { t:["推石","Rock Push"], goal:["步数 ≤ 20","20 steps"],
-    s:["蜂箱上压着巨石。熊没有硬推——它在打量从哪一侧使力。", "A boulder sits on the hive. The bear doesn't shove — it studies the angle."],
-    real:["视频里熊一掌就把压着蜂箱的巨石掀开，像拨开幕布。塞德夫堆过石头当防御，失败。", "On camera the bear flips the boulder off like pushing aside a curtain. Sedef stacked rocks as a barrier — it failed."],
+  { t:["推石","Rock Push"], goal:["步数 ≤ 14","14 steps"],
+    s:["石头压着蜂箱。推它。", "A boulder sits on the hive. Push it."],
+    real:["熊一掌掀开压着蜂箱的巨石。塞德夫堆石头当防御，失败。", "The bear flips the boulder off like a curtain. Sedef's rock barrier failed."],
     init:L1, gal:"rock" },
-  { t:["巡逻 · 手电筒","Patrol · Flashlight"], goal:["步数 ≤ 18","18 steps"],
-    s:["塞德夫开始值夜。守卫拿着手电筒在蜂场里来回走。", "Sedef starts night shifts. A guard sweeps the yard with a flashlight."],
-    real:["塞德夫在蜂场周围架起夜间监视器，才发现来的不是一头熊，是一家五口。", "Sedef set up night cameras and found it wasn't one bear — it was a family of five."],
+  { t:["走位","Get In"], goal:["步数 ≤ 16","16 steps"],
+    s:["塞德夫把诱饵撒了一地，熊直接绕过去。", "Sedef scatters bait; the bear just walks around it."],
+    real:["熊无视苹果面包，直奔窗下蜂箱。", "The bear ignores the bait and heads straight for the hive."],
     init:L2, gal:"bait" },
-  { t:["挖地道","Dig Under"], goal:["4 格连续 · 体力 2","4 tiles · 2 tries"],
-    s:["钢制防护笼焊死了，混凝土加固了底部。熊蹲下来看笼子的边缘。", "The cage is welded shut, the base reinforced with concrete. The bear studies the edge."],
-    real:["熊推不倒铁笼，就挖笼子下方的泥土、破坏混凝土，钻进去吃蜜。", "When it can't topple the cage, the bear claws the soil beneath, breaks the concrete and slips inside."],
+  { t:["挖地道","Dig Under"], goal:["3 连泥土","3 tiles"],
+    s:["铁笼焊死了。熊蹲下来看笼子底下。", "The cage is welded shut. The bear studies underneath."],
+    real:["熊挖笼子下方的泥土、破坏混凝土钻进去。", "The bear claws the soil below and breaks the concrete."],
     init:L3, gal:"gully" },
-  { t:["借树 · 有风","Borrow a Tree · Wind"], goal:["一次搭上","One shot"],
-    s:["蜂箱搬到了货柜屋屋顶。今天有风，树枝会偏。", "The hives sit on a container roof. There's wind today — the branch will drift."],
-    real:["熊利用附近的树爬上货柜屋屋顶，把蜂箱一个个推到地面。", "The bear uses the nearby tree to climb onto the roof and shoves the hives down."],
+  { t:["借树","Borrow a Tree"], goal:["一次搭上","One shot"],
+    s:["蜂箱在货柜屋顶上。旁边有棵树。", "The hives are on the container roof. There's a tree."],
+    real:["熊借树爬上屋顶，把蜂箱推下来。", "The bear climbs via the tree and shoves the hives down."],
     init:L4, gal:"tree" },
-  { t:["避蜂 · 12 波","Swarm · 12 Waves"], goal:["错 ≤ 2","Max 2 misses"],
-    s:["蜂群扑上来了。厚毛皮能挡住大半，脸和耳朵不行。", "The swarm is on you. Thick fur takes most of it — your face and ears don't."],
-    real:["熊用厚重毛皮挡下大部分蜇刺，只护住脸和耳朵，抢到蜂巢片就快速离开。", "The bear's fur absorbs most stings; it guards its face and ears, grabs a comb and leaves fast."],
+  { t:["避蜂","Swarm"], goal:["错 ≤ 2","Max 2 misses"],
+    s:["蜂群扑上来，护住脸和耳朵。", "The swarm hits — guard your face and ears."],
+    real:["熊用厚毛皮挡刺，抢到蜂巢片就跑。", "Fur takes the stings; grab a comb and go."],
     init:L5, gal:"bee" },
-  { t:["蜂巢 · 5 层","Comb · 5 Layers"], goal:["顺序 3 层","3 layers in order"],
-    s:["蜂巢纸里有幼虫、蜂蛹、蜡封和蜂蜜。蜡封是空的。", "The comb holds larvae, pupae, a wax cap and honey. The wax cap is empty."],
-    real:["研究发现熊先吃幼虫和蜂蛹——蛋白质和脂肪才是主菜，蜂蜜只是甜点。", "Research says the bear eats larvae and pupae first — protein and fat are the main course; honey is dessert."],
+  { t:["蜂巢","Comb"], goal:["顺序 3 层","3 layers"],
+    s:["幼虫、蜂蛹、蜂蜜。先吃哪层？", "Larvae, pupae, honey. Which first?"],
+    real:["熊先吃幼虫和蜂蛹，蜂蜜只是甜点。", "Larvae and pupae first — honey is dessert."],
     init:L6, gal:"larva" },
-  { t:["盲测 · 两轮","Blind Taste · Two Rounds"], goal:["两轮都对","Both rounds"],
-    s:["塞德夫摆出四碗甜食。第二轮他把碗换了位置，还遮了标签。", "Sedef sets out four bowls. In round two he shuffles them and hides the labels."],
-    real:["熊第一口永远是安泽尔蜜（最贵的），接着百花蜜、栗树蜜；酸樱桃果酱连碰都不碰。换位置也一样。", "First bite is always Anzer — the priciest — then wildflower, then chestnut. The jam is never touched. Shuffling changes nothing."],
+  { t:["蜂蜜盲测","Blind Taste"], goal:["4 碗排序","Rank 4"],
+    s:["塞德夫摆出四碗蜜，看熊先吃哪碗。", "Sedef sets out four bowls. Which comes first?"],
+    real:["熊第一口永远是安泽尔蜜，果酱连碰都不碰。", "Anzer first, always. The jam is never touched."],
     init:L7, gal:"anz" },
-  { t:["盲测 · 五种面包","Blind Taste · Five Breads"], goal:["排对 5 种","Rank 5"],
-    s:["顶级蜂蜜太贵了，塞德夫换上面包——熊的嘴还是那么刁。", "Top honey is too pricey, so Sedef switches to bread — the bear stays picky."],
-    real:["全麦麸皮第一，酸种第二，玉米面包第三，白面包和工厂面包垫底。", "Whole-wheat bran first, sourdough second, corn bread third; white and factory loaves last."],
+  { t:["面包盲测","Bread Test"], goal:["3 种排序","Rank 3"],
+    s:["蜂蜜太贵，换面包。熊的嘴还是刁。", "Honey is pricey, so switch to bread."],
+    real:["全麦麸皮第一，酸种第二，市场面包最后。", "Bran first, sourdough second, factory loaf last."],
     init:L8, gal:"bread" },
-  { t:["撬窗 · 密码锁","Pry the Window · Lock"], goal:["推出三位数","Solve 3 digits"],
-    s:["铁皮屋的窗，锁扣是三位数的。熊要算，不是硬撬。", "The metal window has a three-digit latch. The bear has to think, not force."],
-    real:["熊试图用爪子撬开铁皮窗和门锁，直到塞德夫拿着手电筒冲出来才退走。", "The bear tried to pry open the metal window and latch, retreating only when Sedef charged out with a flashlight."],
+  { t:["撬窗","Pry the Window"], goal:["3 步顺序","3 steps"],
+    s:["铁皮屋的窗，锁扣死了。", "The metal window, latched tight."],
+    real:["熊试图撬开铁皮窗和门锁，直到塞德夫拿手电筒冲出来。", "The bear tried to pry the window until Sedef charged out."],
     init:L9, gal:"window" },
-  { t:["推下去 · 顺风","Push Down · Tailwind"], goal:["落点 48–56","Land 48–56"],
-    s:["蜂箱在屋顶上。今天顺风，推轻了到不了，推重了滚进沟。", "A hive on the roof. Tailwind today — too weak falls short, too hard rolls into the ditch."],
-    real:["熊把屋顶上的蜂箱一个个推到地面，照样洗劫一空。", "The bear shoved the rooftop hives down one by one and cleaned them out anyway."],
+  { t:["推箱下屋顶","Push It Down"], goal:["落点 40–70","Land 40–70"],
+    s:["屋顶上的蜂箱，推下去别砸坏。", "A hive on the roof — push it down intact."],
+    real:["熊把屋顶蜂箱一个个推到地面。", "The bear shoved the rooftop hives down one by one."],
     init:L10, gal:"push" },
-  { t:["狗找病箱","Detection Dog"], goal:["9 箱找 3 个","3 of 9"],
-    s:["马里兰州的农业部用狗检测蜂箱病害，45 分钟查 100 箱。", "Maryland's agriculture department screens hives with dogs — 100 in 45 minutes."],
-    real:["狗贴着蜂箱外闻就能判断幼虫腐臭病，一发现就坐下；人类检查员一天只能查 45 箱。", "The dog smells foulbrood through the wall and sits. A human inspector covers 45 hives a day."],
+  { t:["狗找病箱","Detection Dog"], goal:["6 箱找 2","2 of 6"],
+    s:["农业部带着狗来查蜂箱病害。", "The agriculture office brings a sniffer dog."],
+    real:["狗闻一下就知道幼虫腐臭病，45 分钟查 100 箱。", "The dog smells foulbrood — 100 hives in 45 minutes."],
     init:L11, gal:"dog" },
-  { t:["电子鼻 · 挑假货","E-Nose · Find Fakes"], goal:["5 选 2","2 of 5"],
-    s:["人类仿造生物的鼻子，用传感器分辨蜂蜜真假。", "Humans copy the animal nose with sensors to tell real honey from fake."],
-    real:["电子鼻靠一组传感器加电脑分析，能分辨花种、抓出掺糖浆的假蜂蜜。", "An electronic nose uses a sensor array to identify flower source and catch syrup-cut fakes."],
+  { t:["电子鼻","E-Nose"], goal:["3 选 1","1 of 3"],
+    s:["人类用传感器分辨蜂蜜真假。", "Humans use sensors to tell real honey from fake."],
+    real:["电子鼻靠传感器阵列加分析，抓出掺糖浆的假蜜。", "A sensor array spots syrup-cut fakes."],
     init:L12, gal:"nose" }
 ];
 
 var GALLERY = [
-  { k:"rock",   nm:["巨石","Boulder"],     art:"rock" },
-  { k:"bait",   nm:["守卫","Guard"],       art:"guard" },
-  { k:"gully",  nm:["铁笼","Cage"],        art:"lock" },
-  { k:"tree",   nm:["屋顶","Roof"],        art:"tree" },
-  { k:"bee",    nm:["蜂群","Swarm"],       art:"bee" },
-  { k:"larva",  nm:["蜂蛹","Pupae"],       art:"pupa" },
-  { k:"anz",    nm:["安泽尔蜜","Anzer"],   art:"honey" },
-  { k:"bread",  nm:["麸皮面包","Bran bread"], art:"bread" },
-  { k:"window", nm:["铁皮窗","Metal window"], art:"window" },
-  { k:"push",   nm:["推箱","Shoved hive"], art:"hive" },
+  { k:"rock",   nm:["巨石","Boulder"],       art:"rock" },
+  { k:"bait",   nm:["诱饵","Decoy"],         art:"leaf" },
+  { k:"gully",  nm:["铁笼","Cage"],          art:"lock" },
+  { k:"tree",   nm:["屋顶","Roof"],          art:"tree" },
+  { k:"bee",    nm:["蜂群","Swarm"],         art:"bee" },
+  { k:"larva",  nm:["蜂蛹","Pupae"],         art:"pupa" },
+  { k:"anz",    nm:["安泽尔蜜","Anzer"],     art:"honey" },
+  { k:"bread",  nm:["麸皮面包","Bran bread"],art:"bread" },
+  { k:"window", nm:["铁皮窗","Window"],      art:"window" },
+  { k:"push",   nm:["推箱","Shoved hive"],   art:"hive" },
   { k:"dog",    nm:["检测犬","Sniffer dog"], art:"dog" },
-  { k:"nose",   nm:["电子鼻","E-nose"],    art:"sensor" }
+  { k:"nose",   nm:["电子鼻","E-nose"],      art:"sensor" }
 ];
 
 /* ================= 结局 ================= */
 function ending(){
+  clearAuto();
   Snd.sfx("cert");
   Snd.stopBGM();
-  var total = 0;
+  var total = 0, done = 0;
   for (var i=0;i<LEVELS.length;i++){
-    var r = Save.d.ranks[i];
-    if (r) total += (r === "S" ? 3 : r === "A" ? 2 : 1);
+    var r = Save.d.ranks[Save.key(i, "A")];
+    if (r){ done++; total += (r === "S" ? 3 : r === "A" ? 2 : 1); }
   }
   var max = LEVELS.length * 3;
   var ratio = max ? total / max : 0;
@@ -1262,13 +1279,13 @@ function ending(){
   for (var j=0;j<GALLERY.length;j++){
     var g = GALLERY[j];
     var got = Save.d.gallery.indexOf(g.k) >= 0;
-    gal += '<div class="gcard' + (got ? " on" : "") + '">' + Art[g.art](24) +
-           "<div>" + (got ? (LANG === "en" ? g.nm[1] : g.nm[0]) : "？？？") + "</div></div>";
+    gal += '<div class="gcard' + (got ? " on" : "") + '" style="background:#131c17;border:1px solid ' + (got ? "#e8b04b" : "#2a3a31") + ';border-radius:9px;padding:6px 2px;text-align:center;font-size:9.5px;color:' + (got ? "#ffd27a" : "#93a79b") + '">' +
+           Art[g.art](24) + "<div>" + (got ? (LANG === "en" ? g.nm[1] : g.nm[0]) : "？？？") + "</div></div>";
   }
 
   var rankList = "";
   for (var k=0;k<LEVELS.length;k++){
-    var rk = Save.d.ranks[k] || "—";
+    var rk = Save.d.ranks[Save.key(k, "A")] || "—";
     rankList += '<span style="display:inline-block;margin:0 5px 4px 0;font-size:11px;color:' +
       (rk === "S" ? "#ffd75e" : rk === "A" ? "#a8e6a3" : rk === "B" ? "#9fb4c9" : "#5d6f64") + '">' +
       (k + 1) + ":" + rk + "</span>";
@@ -1278,58 +1295,38 @@ function ending(){
     '<div class="card center">' +
       '<div class="medal">' + Art.medal(78) + "</div>" +
       "<h2>" + T("认证 · ", "Certified · ") + title + "</h2>" +
-      '<p class="story">' + T("总分 " + total + " / " + max + " ｜ 不看品牌、不看价格、不讲人情。",
-        "Total " + total + " / " + max + " ｜ No brands, no price tags, no favors.") + "</p>" +
+      '<p class="story">' + T("总分 " + total + " / " + max, "Total " + total + " / " + max) + "</p>" +
       '<div class="real" style="text-align:left">' +
-        T("真实结局：塞德夫把「熊试吃」的影片发上网，从土耳其本地媒体一路红到《卫报》和《时代》。原本最让他头痛的小偷，成了安泽尔蜜最有说服力的代言人——订单供不应求。<br><br>只是这群试吃员太会吃了。他后来换成便宜面包配一点蜂蜜，勉强招待这群老朋友。",
-          "The real ending: Sedef posted the tasting videos and they went viral — from Turkish media to The Guardian and TIME. The thieves he once dreaded became Anzer honey's most convincing spokesmen, and orders flooded in.<br><br>But these tasters ate too well. He switched to cheap bread with a little honey to keep the old friends happy.") +
+        T("塞德夫的影片从土耳其本地媒体一路红到《卫报》和《时代》。原本最让他头痛的小偷，成了安泽尔蜜最有说服力的代言人。只是这群试吃员太会吃，他后来只能拿便宜面包配一点蜂蜜招待。",
+          "Sedef's videos went viral from Turkish media to The Guardian and TIME. The thieves became his best spokesmen. But they ate too well — he ended up serving cheap bread with a little honey.") +
       "</div>" +
-      '<div style="margin-top:14px">' + rankList + "</div>" +
-      '<div class="gallery">' + gal + "</div>" +
-      '<div class="btns" style="justify-content:center;margin-top:18px">' +
-        '<button class="btn primary" id="again">' + T("再玩一次", "Play again") + "</button>" +
+      '<div style="margin-top:12px">' + rankList + "</div>" +
+      '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px">' + gal + "</div>" +
+      '<div class="btns" style="justify-content:center;margin-top:16px">' +
+        '<button class="btn primary" id="again">' + T("回到地图", "Back to map") + "</button>" +
       "</div>" +
-    "</div>" +
-    '<div class="foot">' + T("🐻 熊的试吃员之路 · 图鉴 " + Save.d.gallery.length + " / " + GALLERY.length,
-      "🐻 Bear Taster · Gallery " + Save.d.gallery.length + " / " + GALLERY.length) + "</div>";
+    "</div>";
 
   bindTop();
-  document.getElementById("again").onclick = function(){ idx = 0; renderLevel(); };
+  document.getElementById("again").onclick = function(){ showMap(); };
 }
 
 /* ================= 开场 ================= */
 function intro(){
-  var cont = Save.d.unlocked > 1
-    ? '<button class="btn primary" id="cont">' + T("继续（第 " + Save.d.unlocked + " 关）", "Continue (Level " + Save.d.unlocked + ")") + "</button>"
-    : "";
   app.innerHTML = topHTML() +
-    '<div class="card hero">' +
-      '<div class="logo">' + Art.bear(118) + "</div>" +
-      "<h1>" + T("熊的试吃员之路", "Bear Taster") + "</h1>" +
-      "<p>" + T("2015 年，土耳其特拉布宗的一座蜂场。<br>一头熊带着四个家人，和蜂农塞德夫打了几年仗。",
-        "2015, a bee farm in Trabzon, Turkey.<br>One bear and four family members against farmer Sedef.") + "</p>" +
-      '<p class="quote">' + T("推石头、躲手电筒、挖铁笼、借树爬屋顶、顶着蜂群抢蜂巢——<br>最后一关，是让它们当试吃员。",
-        "Rocks, flashlights, a steel cage, a rooftop, a swarm —<br>and finally, a seat at the tasting table.") + "</p>" +
-      '<div class="badgeRow">' +
-        '<span class="mini">' + Art.hive(18) + T("12 关", "12 levels") + "</span>" +
-        '<span class="mini">' + Art.medal(18) + T("S/A/B 评级", "S·A·B ranks") + "</span>" +
-        '<span class="mini">' + Art.honey(18) + T("图鉴收集", "Gallery") + "</span>" +
-      "</div>" +
+    '<div class="card" style="text-align:center;padding:18px 16px 16px">' +
+      '<div style="width:110px;height:110px;margin:0 auto 4px">' + Art.bear(110, true) + "</div>" +
+      '<h1 style="font-size:22px;margin:2px 0 6px;color:#ffd27a">' + T("熊的试吃员之路", "Bear Taster") + "</h1>" +
+      "<p style=\"color:#93a79b;font-size:13px;margin:0\">" + T("2015 年，土耳其特拉布宗。<br>一头熊，和蜂农塞德夫，打了四年。", "2015, Trabzon, Turkey.<br>One bear vs. farmer Sedef — four years.") + "</p>" +
       '<div class="btns" style="justify-content:center;margin-top:18px">' +
-        '<button class="btn primary" id="start">' + T("开始", "Start") + "</button>" + cont +
+        '<button class="btn primary" id="start">' + T("开始", "Start") + "</button>" +
       "</div>" +
-      '<div class="foot">' + T("每一关都来自视频里的真实情节 · 进度自动保存", "Every level comes from a real event in the video") + "</div>" +
+      '<div class="foot">' + T("12 关 · 每关都有真实原型", "12 levels · every one from a real event") + "</div>" +
     "</div>";
-
   bindTop();
   document.getElementById("start").onclick = function(){
     Snd.init(); Snd.startBGM(); Snd.sfx("tap");
-    idx = 0; renderLevel();
-  };
-  var c = document.getElementById("cont");
-  if (c) c.onclick = function(){
-    Snd.init(); Snd.startBGM(); Snd.sfx("tap");
-    idx = Math.min(Save.d.unlocked - 1, LEVELS.length - 1); renderLevel();
+    showMap();
   };
 }
 
